@@ -1,4 +1,5 @@
 import { highlightConfig } from './highlight-config.js';
+import { createSelectionPopup } from './highlight-selection-popup.js';
 
 const anchors = window.StudyHighlightAnchors;
 const byId = (suffix) => document.getElementById('highlight-' + suffix);
@@ -6,6 +7,8 @@ const toolbar = byId('toolbar');
 const dialog = byId('dialog');
 const openButton = byId('open');
 const addButton = byId('add');
+const popupButton = byId('selection-popup');
+const popup = createSelectionPopup(popupButton);
 const loginButton = byId('login');
 const logoutButton = byId('logout');
 const retryButton = byId('retry');
@@ -22,6 +25,7 @@ let owner = null;
 let starting = configured && canPaint;
 let selected = null;
 let clickSelection = null;
+let popupPressed = false;
 let rows = [];
 let resolutions = new Map();
 let loaded = false;
@@ -45,6 +49,11 @@ function renderControls() {
   const signedIn = Boolean(owner);
   addButton.hidden = !(signedIn && selected);
   addButton.disabled = pending;
+  if (!popupPressed) {
+    const selection = window.getSelection();
+    const available = signedIn && Boolean(selected) && !pending && !document.querySelector('dialog[open]');
+    popup.update(selection, available);
+  }
   loginButton.hidden = !(configured && canPaint && store && !signedIn);
   loginButton.disabled = starting || pending;
   logoutButton.hidden = !signedIn;
@@ -158,6 +167,7 @@ function changeOwner(nextOwner, error) {
     owner = nextOwner;
     selected = null;
     clickSelection = null;
+    popupPressed = false;
     pending = false;
     synchronizing = false;
     rows = [];
@@ -233,8 +243,8 @@ async function write(operation) {
 
 function captureSelection() {
   if (!owner || dialog.open) return;
-  const current = anchors.capture();
-  if (current) selected = current;
+  const selection = window.getSelection();
+  if (selection && !selection.isCollapsed) selected = anchors.capture(selection);
   renderControls();
 }
 
@@ -293,30 +303,14 @@ logoutButton.addEventListener('click', async () => {
   }
 });
 
-document.addEventListener('selectionchange', captureSelection);
-document.addEventListener('pointerdown', (event) => {
-  if (toolbar.contains(event.target) || dialog.contains(event.target)) return;
+function submitHighlight(selection) {
+  if (pending || !owner || !selection) return;
   selected = null;
   clickSelection = null;
-  renderControls();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || dialog.open) return;
-  selected = null;
-  clickSelection = null;
-  renderControls();
-});
-addButton.addEventListener('pointerdown', (event) => {
-  clickSelection = anchors.capture() || selected;
-  if (event.pointerType === 'mouse') event.preventDefault();
-});
-addButton.addEventListener('click', () => {
-  if (pending || !owner) return;
-  const selection = anchors.capture() || clickSelection || selected;
-  if (!selection) return;
-  selected = null;
-  clickSelection = null;
+  popupPressed = false;
+  popup.hide();
   window.getSelection()?.removeAllRanges();
+
   const duplicate = rows.find((row) => row.chapter === selection.chapter
     && row.start_offset === selection.start_offset && row.end_offset === selection.end_offset
     && row.quote === selection.quote);
@@ -326,6 +320,61 @@ addButton.addEventListener('click', () => {
     return;
   }
   void write({ type: 'add', row: { ...selection, id: crypto.randomUUID() } });
+}
+
+document.addEventListener('selectionchange', captureSelection);
+document.addEventListener('pointerdown', (event) => {
+  if (toolbar.contains(event.target) || dialog.contains(event.target) || popupButton.contains(event.target)) return;
+  selected = null;
+  clickSelection = null;
+  popupPressed = false;
+  renderControls();
+});
+document.addEventListener('keydown', (event) => {
+  if (document.querySelector('dialog[open]') || event.defaultPrevented || event.isComposing) return;
+  if (event.key === 'Escape') {
+    selected = null;
+    clickSelection = null;
+    popupPressed = false;
+    renderControls();
+    return;
+  }
+  if (event.code !== 'KeyH' || !event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (!owner || pending || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  const selection = anchors.capture();
+  if (!selection) return;
+  event.preventDefault();
+  submitHighlight(selection);
+});
+
+function rememberSelection(event) {
+  clickSelection = anchors.capture() || selected;
+  if (event.pointerType === 'mouse') event.preventDefault();
+}
+
+function releasePopup() {
+  if (!popupPressed) return;
+  popupPressed = false;
+  renderControls();
+}
+
+addButton.addEventListener('pointerdown', rememberSelection);
+addButton.addEventListener('click', () => {
+  submitHighlight(anchors.capture() || clickSelection || selected);
+});
+popupButton.addEventListener('pointerdown', (event) => {
+  popupPressed = true;
+  rememberSelection(event);
+});
+window.addEventListener('pointercancel', releasePopup);
+window.addEventListener('pointerup', () => {
+  if (popupPressed) window.setTimeout(releasePopup, 0);
+});
+popupButton.addEventListener('click', () => {
+  const selection = anchors.capture() || clickSelection || selected;
+  popupPressed = false;
+  submitHighlight(selection);
+  renderControls();
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) void synchronize();

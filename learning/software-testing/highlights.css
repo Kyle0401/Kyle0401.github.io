@@ -3,7 +3,7 @@
   color: #302513;
 }
 
-.highlight-toolbar[hidden], .highlight-toolbar [hidden], #highlight-dialog [hidden] {
+.highlight-toolbar[hidden], .highlight-toolbar [hidden], .highlight-selection-popup[hidden], #highlight-dialog [hidden] {
   display: none !important;
 }
 
@@ -26,7 +26,7 @@
   gap: .4rem;
 }
 
-.highlight-toolbar button, #highlight-dialog button {
+.highlight-toolbar button, .highlight-selection-popup, #highlight-dialog button {
   border: 1px solid #a6cbbc;
   border-radius: .55rem;
   background: #f1f9f4;
@@ -49,6 +49,35 @@
 }
 
 #highlight-add:hover { background: #ffdc73; }
+
+button.highlight-selection-popup {
+  position: fixed;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  max-width: calc(100vw - 1rem);
+  border-color: #a57920;
+  background: #ffebaa;
+  color: #3b2c09;
+  box-shadow: 0 4px 14px #30251338;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+button.highlight-selection-popup:hover { background: #ffdf72; }
+
+.highlight-shortcut {
+  padding-inline-start: .4rem;
+  border-inline-start: 1px solid #ad873e;
+  color: #614a1c;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+@media (hover: none) {
+  .highlight-shortcut { display: none; }
+}
 
 .highlight-notice {
   padding: .35rem .65rem;
@@ -125,5 +154,5 @@ html:has(#highlight-dialog[open]) { overflow: hidden; }
 }
 
 @media print {
-  .highlight-toolbar, #highlight-dialog { display: none !important; }
+  .highlight-toolbar, .highlight-selection-popup, #highlight-dialog { display: none !important; }
 }

@@ -220,7 +220,7 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
   .slide-tile img { max-height: 98mm; }
 }
 </style>
-  <link rel="stylesheet" href="./highlights.css">
+  <link rel="stylesheet" href="./highlights.css?v=2">
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至正文</a>
@@ -1274,10 +1274,14 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
     <p class="highlight-notice" id="highlight-notice" role="status" aria-live="polite"></p>
     <div class="highlight-actions">
       <button type="button" id="highlight-retry" hidden>重试</button>
-      <button type="button" id="highlight-add" hidden>高亮选中文字</button>
+      <button type="button" id="highlight-add" aria-keyshortcuts="Alt+Shift+H" title="快捷键 Alt + Shift + H" hidden>高亮选中文字</button>
       <button type="button" id="highlight-open" aria-haspopup="dialog">我的高亮</button>
     </div>
   </div>
+  <button type="button" id="highlight-selection-popup" class="highlight-selection-popup"
+    aria-label="高亮选中文字" aria-keyshortcuts="Alt+Shift+H" hidden>
+    高亮 <kbd class="highlight-shortcut" aria-hidden="true">Alt + Shift + H</kbd>
+  </button>
   <dialog id="highlight-dialog" aria-labelledby="highlight-title">
     <header class="highlight-panel-head">
       <h2 id="highlight-title">我的高亮</h2>
@@ -1295,6 +1299,6 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
     </div>
   </dialog>
   <script defer src="./highlight-anchors.js"></script>
-  <script type="module" src="./highlight-ui.js"></script>
+  <script type="module" src="./highlight-ui.js?v=2"></script>
 </body>
 </html>
