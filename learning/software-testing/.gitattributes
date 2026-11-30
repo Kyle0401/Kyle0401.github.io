@@ -2,3 +2,4 @@
 *.m4a binary
 *.pptx binary
 *.md -text whitespace=cr-at-eol
+highlight-supabase.js whitespace=-blank-at-eol
