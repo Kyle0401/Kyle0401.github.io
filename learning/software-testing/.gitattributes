@@ -1,0 +1,4 @@
+*.pdf binary
+*.m4a binary
+*.pptx binary
+*.md -text whitespace=cr-at-eol
