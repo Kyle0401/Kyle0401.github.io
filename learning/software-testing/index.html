@@ -588,6 +588,27 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 </tbody></table></div>
 <p>竖着看，每列都是「填」两次、「不填」两次。再只看姓名和身份证号两列，四行分别是「都填、只填姓名、只填身份证号、都不填」，每种搭配恰好一次。换成任意另外两列，四种搭配也各出现一次。这就是正交表的均衡。</p>
 <p>Pairwise 关注每种可行的两项搭配是否至少出现一次。正交表还要求任意两列的各个搭配出现次数相等，这四行在本例里同时满足两者。课件另外补了 <code>111</code>，专门测三项全不填，所以一共是五条用例。如果某种三项组合有专门的业务规则，也要针对那一组合补测。</p>
+<h4 id="l2-orthogonal-input-method">把输入法的 Pairwise 用例排成正交表</h4>
+<p>在三项设置可以自由组合的前提下，原来的 9 条用例已经覆盖所有两项搭配。按同样的 3×3 布局，每格在原有输入法模式之外再测另一种模式。斜线前是原来的用例，斜线后是补测的用例。例如左上角用同一套「全角字符＋默认」设置，分别测一次拼音和五笔拼音。9 格各测两次，共 <strong>18 条用例</strong>。</p>
+<div class="table-wrap"><table>
+<caption>输入法的 18 条正交试验用例，每格代表两条</caption>
+<thead><tr><th scope="col">虚拟键盘 ＼ 皮肤</th><th scope="col">默认</th><th scope="col">中国风</th><th scope="col">北国风光</th></tr></thead>
+<tbody>
+<tr><th scope="row">全角字符</th><td>拼音 / 五笔拼音</td><td>五笔拼音 / 拼音</td><td>拼音 / 五笔拼音</td></tr>
+<tr><th scope="row">数学符号</th><td>五笔拼音 / 拼音</td><td>拼音 / 五笔拼音</td><td>五笔拼音 / 拼音</td></tr>
+<tr><th scope="row">特殊符号</th><td>拼音 / 五笔拼音</td><td>五笔拼音 / 拼音</td><td>拼音 / 五笔拼音</td></tr>
+</tbody></table></div>
+<p><strong>为什么至少要 18 条？</strong> 输入法模式和虚拟键盘有 <code>2 × 3 = 6</code> 种搭配，虚拟键盘和皮肤有 <code>3 × 3 = 9</code> 种搭配。一条用例对同一对因素只贡献一种搭配。要让组内每种搭配出现一样多，总条数既要能被 6 整除，也要能被 9 整除，最小是 18。</p>
+<p>回到表里数一数，「拼音＋全角字符」在三种皮肤下各测一次，共 <strong>3 次</strong>。每种「输入法模式＋虚拟键盘」搭配都是 3 次，「输入法模式＋皮肤」也是如此。「全角字符＋默认」在两种输入法下各测一次，所以每种「虚拟键盘＋皮肤」搭配都是 <strong>2 次</strong>。<strong>等频是指同一对因素里的各种搭配次数相同。</strong> 这张表也正好覆盖 18 种完整组合。</p>
+<p><strong>等频有什么用？</strong> 假设要比较拼音和五笔拼音的响应时间。在这个算例里，耗时只随皮肤变化。中国风每次 160 ms，默认和北国风光每次都是 100 ms。把原来的 9 条用例按输入法模式分组，直接求平均，就会得到下面的结果。</p>
+<div class="table-wrap"><table>
+<caption>按原来的 9 条 Pairwise 用例计算平均耗时</caption>
+<thead><tr><th scope="col">输入法模式</th><th scope="col">默认</th><th scope="col">中国风</th><th scope="col">北国风光</th><th scope="col">平均耗时</th></tr></thead>
+<tbody>
+<tr><th scope="row">拼音</th><td>2 次</td><td>1 次</td><td>2 次</td><td>112 ms</td></tr>
+<tr><th scope="row">五笔拼音</th><td>1 次</td><td>2 次</td><td>1 次</td><td>130 ms</td></tr>
+</tbody></table></div>
+<p>五笔拼音的平均耗时看起来更长，是因为它测到较慢的中国风皮肤的比例更高。用 18 条的表，两种模式在每种皮肤下都测 3 次，平均耗时都是 <strong>120 ms</strong>。用平均耗时比较输入法模式的影响时，正交表让两种模式在相同的皮肤和键盘配比下接受测试。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-2.pdf#page=73">第 2 讲 PDF 第 73 页起，因果图</a> · <a href="materials/sttp-slides-2.pdf#page=90">第 90 页起，Pairwise</a> · <a href="materials/sttp-slides-2.pdf#page=105">第 105 页起，正交试验</a> · <a href="materials/sttp-slides-2.pdf#page=119">第 119 页，查询功能例题</a> · <a href="materials/sttp-slides-2.pdf#page=131">第 131 页，中文输入法作业</a></p>
 
 <h3 id="l2-quiz">自测</h3>
