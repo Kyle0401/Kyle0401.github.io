@@ -284,6 +284,28 @@ A 移动到 F3 时，F1 已在处理 C，但 A 的 PC 仍随该批请求保存�
 
 南湖 FTQ 还保存用于训练预测器、恢复 RAS/分支历史的预测信息，并向后端提供 PC。取指单元读取一项，不代表该项全部信息立即释放；对应预测块的有效指令提交完成后，相关信息才用于训练并释放。预译码或后端发现预测问题时，FTQ 参与重定向和状态恢复。[南湖 FTQ 文档](https://docs.xiangshan.cc/projects/design/zh-cn/nanhu/frontend/ftq/)
 
+**图 2(b) 中 FTQ 为什么直连 ICache？**
+
+取指时，FTQ 把同一次请求同时发给 IFU 和 ICache。IFU 接收取指起始地址和预测信息，ICache 根据地址开始查缓存。真正的指令字节沿 `ICache → IFU` 返回。这让缓存查找和 IFU 准备处理请求可以同时开始。两边都能接收时，FTQ 才算发出了这笔请求，`ifuPtr` 才随这次握手前进。源码里，普通取指接到 `fetch.req`，预取另接 `prefetch`。 [前端连线与握手](https://github.com/OpenXiangShan/XiangShan/blob/72bd8df935a9a47346f6d1439da03803f66ef614/src/main/scala/xiangshan/frontend/Frontend.scala#L124-L145) · [FTQ 指针更新](https://github.com/OpenXiangShan/XiangShan/blob/72bd8df935a9a47346f6d1439da03803f66ef614/src/main/scala/xiangshan/frontend/NewFtq.scala#L600-L610)
+
+```text
+FTQ ── 取指请求和预测信息 ───────────→ IFU
+  └── 要查的地址 ──→ ICache ── 指令字节 ──→ IFU
+```
+
+**南湖 IFU 的四级取指流水线。** 论文第 2.2 节概述了取指、切分、预译码和纠偏。下面按南湖 `v2.0` 的 `IFU.scala` 追一份普通取指请求。 [论文第 2.2 节](paper.pdf#page=6) · [南湖 IFU 设计文档](https://docs.xiangshan.cc/projects/design/zh-cn/nanhu/frontend/ifu/)
+
+| 流水级 | 处理内容 |
+|---|---|
+| **F0：接收请求** | 接收 FTQ 给出的地址和取指信息，判断这次取指是否跨缓存行。握手成功后，F1 用寄存器保存这次请求。 [F0 和 F1 寄存器](https://github.com/OpenXiangShan/XiangShan/blob/72bd8df935a9a47346f6d1439da03803f66ef614/src/main/scala/xiangshan/frontend/IFU.scala#L130-L184) |
+| **F1：准备候选 PC** | 从起始地址开始，每隔 2 字节计算一个可能的指令起点。例如起始地址为 `0x1000`，候选位置是 `0x1000`、`0x1002`、`0x1004` 等。因为同时支持 16 位压缩指令和 32 位指令，真正的指令边界要结合取回的字节判断。 [候选 PC 计算](https://github.com/OpenXiangShan/XiangShan/blob/72bd8df935a9a47346f6d1439da03803f66ef614/src/main/scala/xiangshan/frontend/IFU.scala#L174-L200) |
+| **F2：等缓存响应，切分和预译码** | 收齐这次取指需要的缓存行后，切出指令并识别长度、分支类型等信息，给下一级检查预测。预译码先提取取指需要的信息，完整译码在 IBuffer 之后。 [F2 推进条件](https://github.com/OpenXiangShan/XiangShan/blob/72bd8df935a9a47346f6d1439da03803f66ef614/src/main/scala/xiangshan/frontend/IFU.scala#L211-L236) · [切分和预译码](https://github.com/OpenXiangShan/XiangShan/blob/72bd8df935a9a47346f6d1439da03803f66ef614/src/main/scala/xiangshan/frontend/IFU.scala#L285-L323) |
+| **F3：检查预测、展开和输出** | 检查从指令码就能发现的预测错误，例如漏掉一条无条件跳转 `jal`。需要纠偏时，IFU 把信息反馈给 FTQ，并调整发给下游的有效指令范围。这个版本在 F3 用 `RVCExpander` 展开压缩指令，并把有效指令交给 IBuffer 等待译码。 [压缩指令展开](https://github.com/OpenXiangShan/XiangShan/blob/72bd8df935a9a47346f6d1439da03803f66ef614/src/main/scala/xiangshan/frontend/IFU.scala#L349-L367) · [送入 IBuffer](https://github.com/OpenXiangShan/XiangShan/blob/72bd8df935a9a47346f6d1439da03803f66ef614/src/main/scala/xiangshan/frontend/IFU.scala#L589-L599) |
+
+官方文档在 IF2 的流程描述中提到压缩指令展开。上表按固定版本的实例所在位置标注，将 `RVCExpander` 记在 F3。
+
+**为什么要分成流水级？** 用寄存器把地址准备、字节切分和预测检查分开，可以缩短每拍必须走完的逻辑路径。各级都能推进时，A 块在 F3 检查预测，B 块可以同时在 F2 切分，C 块在 F1 算地址，D 块在 F0 接收请求。这样多个块可以重叠处理。若 F2 还没收齐缓存响应，或 F3 暂时接不了，`f2_fire` 就不成立，前级也可能随后被挡住。 [F1 与 F2 的握手](https://github.com/OpenXiangShan/XiangShan/blob/72bd8df935a9a47346f6d1439da03803f66ef614/src/main/scala/xiangshan/frontend/IFU.scala#L179-L235)
+
 #### 2.3.2 FTB：按预测块组织目标信息
 
 南湖用取指目标缓冲（FTB）替代传统 BTB。论文将预测块定义为**长度不超过 32 B、最多包含两条分支指令的指令块**。FTB 记录块内分支与起始地址相关信息，并预测块的结束地址，帮助确定本次取指范围和后续地址。[论文 §2.2：FTB 与预测块（PDF 第 6 页）](paper.pdf#nameddest=s02.01_1 "期刊第 481 页；第 2.2 节中以“此外”开头的分支预测器优化段：预测块不超过 32 B、最多含 2 条分支")（[页码备用](paper.pdf#page=6 "期刊第 481 页；第 2.2 节中以“此外”开头的分支预测器优化段：预测块不超过 32 B、最多含 2 条分支；书签不受支持时按页码打开")）
