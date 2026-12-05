@@ -256,7 +256,7 @@ function retry() {
 async function initialize() {
   if (!starting) return;
   try {
-    const { createHighlightStore } = await import('./highlight-store.js');
+    const { createHighlightStore } = await import('./highlight-store.js?v=2');
     store = await createHighlightStore(highlightConfig);
     await store.start(changeOwner);
   } catch (error) {

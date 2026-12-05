@@ -29,7 +29,7 @@ function currentFragment() {
   const hash = window.location.hash;
   const target = fragmentTarget(hash);
   const locationLink = document.querySelector('.sidebar a[aria-current="location"]');
-  const chapter = fragmentTarget(locationLink?.hash);
+  const chapter = fragmentTarget(locationLink?.hash)?.closest('.chapter');
   if (target && (!chapter || target.closest('.chapter') === chapter)) return hash;
   return chapter ? locationLink.hash : '';
 }
