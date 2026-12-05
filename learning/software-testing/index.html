@@ -32,7 +32,7 @@ code, pre { font-family: "Cascadia Code", "IBM Plex Mono", Consolas, monospace; 
 code { padding: .04em .2em; background: #edf3f1; border-radius: .25rem; font-size: .92em; }
 pre { padding: 1.15rem; border-radius: .7rem; overflow: auto; background: #162e29; color: #eef8f2; line-height: 1.62; font-size: .9rem; tab-size: 4; }
 pre code { color: inherit; background: transparent; padding: 0; font-size: inherit; }
-h1, h2, h3, h4 { margin: 0; font-weight: 720; line-height: 1.34; text-wrap: pretty; }
+h1, h2, h3, h4, h5 { margin: 0; font-weight: 720; line-height: 1.34; text-wrap: pretty; }
 h1 { font-size: clamp(2.1rem, 4.6vw, 4.5rem); letter-spacing: -.065em; }
 h2 { font-size: clamp(1.65rem, 3.4vw, 2.55rem); letter-spacing: -.04em; }
 h3 { font-size: clamp(1.23rem, 2.4vw, 1.56rem); letter-spacing: -.023em; margin-top: 2.45rem; color: var(--deep); }
@@ -83,7 +83,10 @@ main { min-width: 0; max-width: 67rem; }
 .chapter-no { display: block; font-size: .85rem; color: var(--forest); margin-bottom: .35rem; font-weight: 750; }
 .chapter .intro { font-size: 1.12em; color: var(--muted); }
 .chapter > p:not(.source-links), .chapter > ol, .chapter > ul, .chapter > details { max-width: var(--reading); }
-.chapter h3:target, .panel:target { outline: 2px solid #72ab96; outline-offset: .42rem; }
+.chapter .section-heading { display: flex; align-items: baseline; gap: .55em; }
+.chapter .section-number { flex: none; color: var(--forest); font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+.chapter h5.section-heading { margin: 1.2rem 0 .55rem; font-size: 1rem; }
+.chapter :is(h3, h4, h5):target, .panel:target { outline: 2px solid #72ab96; outline-offset: .42rem; }
 .source-links, .quiet { color: var(--muted); font-size: .87rem; }
 .source-links { margin-top: 1.45rem; line-height: 1.8; }
 .callout { border-inline-start: 4px solid #398571; padding: .7rem 1rem; background: #eef8f2; border-radius: .22rem .6rem .6rem .22rem; margin: 1.25rem 0; }
@@ -156,7 +159,7 @@ footer { padding: 0 0 2rem; color: var(--muted); font-size: .85rem; }
   .hero .hero-desc, .hero .course { color: #333; }
   h1 { font-size: 27pt; }
   h2 { font-size: 20pt; }
-  h3, h4 { break-after: avoid; }
+  h3, h4, h5 { break-after: avoid; }
   .layout { display: block; padding: 0; }
   main { max-width: none; }
   .panel { padding: 0; border: 0; margin: 0 0 1rem; }
@@ -380,7 +383,7 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
     <h2 id="title-1">软件测试思维与基础概念</h2>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l1-quality">质量与缺陷</a>（00:43–00:58） · <a href="#l1-vv">验证与确认</a>（00:59–01:18） · <a href="#l1-fault">缺陷、错误与失效</a>（01:19–01:38）</p>
-  <h3 id="l1-thinking">测试思维与一条用例的构成</h3>
+  <h3 id="l1-thinking" class="section-heading"><span class="section-number" data-highlight-exclude>1.1 </span><span>测试思维与一条用例的构成</span></h3>
 <p>软件测试从“在指定条件下软件应当做什么”出发，观察它实际做了什么，再根据证据作出判断。被测对象可以是一个函数、一个接口或完整系统。测试活动包括需求分析、设计、准备、执行和评价，分析需求文档或代码也能发现问题。</p>
 <p>正向思维沿着需求逐项验证软件应有的行为。以购物车为例，可以确认购买两件单价 30 元的商品时应收 60 元。反向思维从可能失败的地方出发，例如商品数量为零、库存刚好售罄、支付超时后用户重试。两种思维共同决定测试集：正常流程覆盖主要能力，异常条件揭示处理薄弱的地方。</p>
 <div class="table-wrap"><table>
@@ -395,13 +398,13 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 <div class="callout"><p>用例通过时，结论只覆盖已经执行的输入、环境和判据。设计得再详细，也要把证据和适用范围写清楚。</p></div>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-1.pdf#page=38">第 1 讲 PDF 第 38 页起，正反向思维与测试定义</a> · <a href="materials/sttp-slides-1.pdf#page=60">第 60 页起，测试过程</a></p>
 
-<h3 id="l1-quality">软件质量与软件缺陷</h3>
+<h3 id="l1-quality" class="section-heading"><span class="section-number" data-highlight-exclude>1.2 </span><span>软件质量与软件缺陷</span></h3>
 <p>软件质量表示软件满足规定需求和隐含需求的程度。规定需求可以在规格中找到，例如“导出 CSV 时按时间排序”。隐含需求是场景中可以合理预期的要求，例如“导出自己的订单时不会带出其他人的订单”。遇到无法从上下文确定的期望，应找需求方确认，再形成判据。</p>
 <p>质量包含多个特性。以在线报名为例，功能完整要覆盖提交、查询和撤回，性能效率可能要求高峰请求在约定时间内响应，可靠性则关心在规定条件下持续提供服务的能力。质量模型把这些问题分解成可以描述、测量和改进的方面。课程使用的八项产品质量特性在第 8–10 讲展开。</p>
 <p>软件缺陷是代码、规格、设计等工作产品中相对预期要求的问题。把顺序写反、漏掉非法输入处理、遗漏规定的权限规则，都可以构成缺陷。缺陷与质量的关系可以从同一条要求说明：产品做到了什么是质量表现，没做到的地方提供缺陷证据。评价整体质量还需要看覆盖范围、质量特性和缺陷在业务中的严重程度。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-1.pdf#page=71">第 1 讲 PDF 第 71–74 页，质量与缺陷</a> · <a href="materials/sttp-slides-1.pdf#page=99">第 99–100 页，课程采用的质量模型与 RUSP 测试细则</a></p>
 
-<h3 id="l1-fault">缺陷、错误状态与失效</h3>
+<h3 id="l1-fault" class="section-heading"><span class="section-number" data-highlight-exclude>1.3 </span><span>缺陷、错误状态与失效</span></h3>
 <div class="table-wrap"><table>
 <caption>用一处折扣计算错误区分三个术语</caption>
 <thead><tr><th scope="col">术语</th><th scope="col">观察所在层次</th><th scope="col">需求是满 100 减 10，代码却写成满 100 减 1</th></tr></thead>
@@ -428,7 +431,7 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 <p>答辨析题时先选定观察边界。对单一组件来说，它返回错误结果可能已构成组件失效。对包含它的整个系统来说，上层成功纠正后，最终对外结果可能仍符合要求。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-1.pdf#page=106">第 1 讲 PDF 第 106–108 页，软件缺陷的定义和辨析</a></p>
 
-<h3 id="l1-vv">验证 Verification 与确认 Validation</h3>
+<h3 id="l1-vv" class="section-heading"><span class="section-number" data-highlight-exclude>1.4 </span><span>验证 Verification 与确认 Validation</span></h3>
 <div class="table-wrap"><table>
 <caption>两个 V 都需要客观证据，判据来源不同</caption>
 <thead><tr><th scope="col">活动</th><th scope="col">检查的问题</th><th scope="col">扫码报到的例子</th></tr></thead>
@@ -439,13 +442,13 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 <p>可以用两句问话记忆。验证问“是否按要求把产品做对”，确认问“做出的产品是否适合实际用途”。例如，如果规格只写了在线报到，上述扫码用例可以通过验证，但会场断网时无法报到，实地确认会发现需求与用途之间的差距。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-1.pdf#page=122">第 1 讲 PDF 第 122–123 页，验证与确认</a></p>
 
-<h3 id="l1-oracle">测试判定准则与观察证据</h3>
+<h3 id="l1-oracle" class="section-heading"><span class="section-number" data-highlight-exclude>1.5 </span><span>测试判定准则与观察证据</span></h3>
 <p>测试判定准则或<strong>测试预言（Test Oracle）</strong>是用来判断测试是否通过的机制。如果需求已经写明预期结果，就把程序的实际输出和它对照。如果没有现成的答案，可以用可信的旧版本、参考程序或公式算出对照结果，也可以请人核对，或者检查正确的输出必须满足哪些条件。</p>
 <p>比如，给排序程序输入 <code>[3, 1, 1]</code>，要求从小到大排。先看输出顺序对不对，再数一数，输出是不是只有两个 <code>1</code> 和一个 <code>3</code>。<code>[1, 1, 3]</code> 两项都通过。<code>[1, 2, 3]</code> 虽然也是三个数，顺序也对，却把一个 <code>1</code> 换成了 <code>2</code>。只检查输出有几个数，就会漏掉这个错误。</p>
 <p>从需求到报告，可以按“识别需求和风险 → 选测试技术 → 写用例和判据 → 准备环境并执行 → 记录证据 → 评价覆盖和未解决问题”串起来。第 2、3 讲分别告诉你怎样从输入条件和程序结构生成测试；之后的课程会把方法放到不同测试级别和质量特性中。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-1.pdf#page=121">第 1 讲 PDF 第 121 页，测试预言</a> · <a href="materials/sttp-slides-1.pdf#page=131">第 131 页起，方法概览</a></p>
 
-<h3 id="l1-quiz">自测</h3>
+<h3 id="l1-quiz" class="section-heading"><span class="section-number" data-highlight-exclude>1.6 </span><span>自测</span></h3>
 <details><summary>概念题｜测试报告写“所有用例通过，因此软件没有缺陷”，应怎样改？</summary><p>可以写“在所记录的版本和环境中，已执行的 N 个用例均符合判据”。结合覆盖范围描述结论，再明确尚未测到的输入、场景或特性。未执行的路径仍可能包含缺陷，已执行的路径也可能存在当前判据无法发现的问题。</p></details>
 <details><summary>应用题｜签到应用按规格保存照片，却在弱网会场让来宾等两分钟。怎样用两个 V 表达？</summary><p>上传有效照片后核对存储内容和用户关联是否符合规定，这属于验证。将应用部署在弱网会场，以“来宾能在可接受时间内完成签到”为预期用途，记录完成时间和中断后恢复情况，这属于确认。如果事先规定了弱网完成时间的阈值，同一数据也可以用于验证这一条规格。</p></details>
 <details><summary>应用题｜代码遗漏了库存为零的检查，但这次购买前库存为 5，成功购买一件。三个术语分别怎么用？</summary><p>漏检查这一静态问题是缺陷。本次运行没有触发该缺陷。若库存为 0 时程序内部扣至 −1，这是错误状态。若用户收到购买成功的确认，这个异常外部行为是失效。</p></details>
@@ -459,7 +462,7 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
     <h2 id="title-2">常用的软件测试方法（一）</h2>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l2-decision">决策表化简</a>（01:40–02:08）</p>
-  <h3 id="l2-input-domain">从需求找到输入域</h3>
+  <h3 id="l2-input-domain" class="section-heading"><span class="section-number" data-highlight-exclude>2.1 </span><span>从需求找到输入域</span></h3>
 <p>黑盒方法从规格和可观察行为设计用例。输入域包括一切可以提交给系统的值和状态，例如金额、文件格式、设备类型、权限、首次使用或续费。先写清每个值的单位和合法范围，再问哪些输入会触发同一种处理、哪里会改变处理、哪些因素共同决定结果。</p>
 <div class="table-wrap"><table>
 <caption>按手头的问题选择输入域测试方法</caption>
@@ -473,12 +476,12 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 <tr><td>希望少做实验并均衡比较不同因素水平</td><td>正交试验</td><td>因素及水平数，选择正交表</td></tr>
 </tbody></table></div>
 
-<h3 id="l2-equivalence">等价类划分</h3>
+<h3 id="l2-equivalence" class="section-heading"><span class="section-number" data-highlight-exclude>2.2 </span><span>等价类划分</span></h3>
 <p>依据预期处理方式，把输入划为若干类。同一类的成员预计由同一套规则处理，因此可以选代表值。假设购票数量只能输入整数 1 至 8，则 1–8 是有效类，整数 ≤0、整数 ≥9、非整数、无法解析的文本等可分成无效类。空值是否单列，取决于需求怎样处理必填项。</p>
 <p>给每个类至少一个代表。如果有多个输入项，一条用例可以给它们各选一个合法的代表值。沿用购票的例子，假设还要填场次编号，只接受 <code>1</code>～<code>3</code> 的整数。一次提交「购票数量 <code>4</code>、场次编号 <code>2</code>」，预期系统接受。<code>4</code> 代表购票数量的有效类，<code>2</code> 代表场次编号的有效类，所以一次测试就覆盖了两个有效类。</p>
 <p>无效用例可先只让一个参数不合法，其余保持常态，以便定位报错原因。若规格规定了多处同时非法时的报错优先级，另加针对性组合。</p>
 
-<h3 id="l2-boundary">边界值分析</h3>
+<h3 id="l2-boundary" class="section-heading"><span class="section-number" data-highlight-exclude>2.3 </span><span>边界值分析</span></h3>
 <p>边界是处理规则发生切换的位置。对离散整数范围 <code>[1, 8]</code>，可以在两端取 <code>0, 1, 2</code> 和 <code>7, 8, 9</code>。其中 1、8 验证端点能否被接受，0、9 验证刚越界是否拒绝，2、7 检查边界内侧。若系统以分存储货币，邻近值相差一分。日期用一天为步长。</p>
 <p><strong>集合长度</strong>就是一组数据里有几项。比如购票人名单，<code>[]</code> 有 0 人，<code>["小王"]</code> 有 1 人，<code>["小王", "小李"]</code> 有 2 人。如果需求规定至少填写一位购票人，0 人时应提示添加购票人，1 人时就满足人数要求。0 人和 1 人正好在这条规则的两侧。</p>
 <div class="table-wrap"><table>
@@ -492,8 +495,8 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 </tbody></table></div>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-2.pdf#page=16">第 2 讲 PDF 第 16 页起，等价类</a> · <a href="materials/sttp-slides-2.pdf#page=37">第 37 页起，边界值</a></p>
 
-<h3 id="l2-decision">决策表与规则化简</h3>
-<p>决策表的上半部分描述条件，下半部分描述采取的动作。每一列是一条规则。以二值条件为例，<em>条件桩</em>是“功率是否大于 100 马力”这类问题，<em>条件项</em>是该列的 Y 或 N。<em>动作桩</em>给出可能执行的动作，<em>动作项</em>标记该列触发哪些动作。</p>
+<h3 id="l2-decision" class="section-heading"><span class="section-number" data-highlight-exclude>2.4 </span><span>决策表与规则化简</span></h3>
+<h4 id="l2-decision-reading" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>2.4.1 </span><span>读懂条件、动作和规则</span></h4><p>决策表的上半部分描述条件，下半部分描述采取的动作。每一列是一条规则。以二值条件为例，<em>条件桩</em>是“功率是否大于 100 马力”这类问题，<em>条件项</em>是该列的 Y 或 N。<em>动作桩</em>给出可能执行的动作，<em>动作项</em>标记该列触发哪些动作。</p>
 <p><strong>同一列可以勾多个动作。</strong>假设一列同时勾了「优先维修」和「通知负责人」。设备符合这列的条件时，系统就要把它排进优先维修队列，并发出通知。两件事可以先后完成。</p>
 <p>化简时要逐项对照两列的所有勾。课件第 1、2 列都只勾「优先维修」，动作相同。假如只有第 1 列还勾了「通知负责人」，这两列就要分别保留。</p>
 <figure class="slide-image slide-pair" id="slide-decision">
@@ -507,14 +510,14 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 </div></div>
   <figcaption>先对照完整的八列与化简后的四列。原图以“—”标出该条规则中不影响动作的条件。 <a href="materials/sttp-slides-2.pdf#page=71">课件原图 · 第 2 讲 PDF 第 71 页</a></figcaption>
 </figure>
-<ol>
+<h4 id="l2-decision-steps" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>2.4.2 </span><span>列规则和化简的步骤</span></h4><ol>
 <li>从需求找出所有条件和可能的动作，定义边界和适用域。</li>
 <li>枚举条件组合，<em>n</em> 个独立二值条件最多有 2<sup>n</sup> 列。<strong>领域约束</strong>是业务规则或输入本身对条件组合的限制。假如维修表再加一行「运行超过 3 年」，同一台设备只要超过了 6 年，也一定超过了 3 年。「超过 6 年＝Y、超过 3 年＝N」这一列应标成不可行。</li>
 <li>按规格填写各列动作，检查遗漏和矛盾。</li>
 <li>合并动作完全相同且只差一个条件的列，用 <code>–</code> 表示该条件在此规则中不影响动作。每次合并后，把每个 <code>–</code> 分别换回 <code>Y</code> 和 <code>N</code>。在可行的输入中，展开后的组合应刚好对上要合并的原列，而且每种组合的动作要保持一致。</li>
 <li>为每条可行规则选具体输入并写出预期动作。若同时考查阈值，可再补边界用例。</li>
 </ol>
-<p><strong>课件例题。</strong>功率大于 100 马力、维修记录不全、运行时间超过 6 年，只要一个条件成立就优先维修，否则正常维修。假设功率、维修记录和运行时间都已知，恰好 100 马力或 6 年在相应条件中取 N。</p>
+<h4 id="l2-decision-repair" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>2.4.3 </span><span>跟做例题｜化简维修规则</span></h4><p><strong>课件例题。</strong>功率大于 100 马力、维修记录不全、运行时间超过 6 年，只要一个条件成立就优先维修，否则正常维修。假设功率、维修记录和运行时间都已知，恰好 100 马力或 6 年在相应条件中取 N。</p>
 <div class="table-wrap"><table>
 <caption>初始决策表，三个二值条件得到八列</caption>
 <thead><tr><th scope="col">条件或动作</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
@@ -539,8 +542,8 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 <div class="callout"><p><code>–</code> 是某一规则中的无关条件。不可行组合源于约束，例如三条正边中不可能同时满足 <code>a+b≤c</code> 和 <code>a+c≤b</code>。列全规则时先区分这两种情况，再做合并。</p></div>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-2.pdf#page=66">第 2 讲 PDF 第 66–69 页，构造决策表与三角形</a> · <a href="materials/sttp-slides-2.pdf#page=70">第 70–71 页，化简与维修规则</a></p>
 
-<h3 id="l2-combinations">因果图、Pairwise 与正交试验</h3>
-<h4 id="l2-cause-effect">因果图</h4>
+<h3 id="l2-combinations" class="section-heading"><span class="section-number" data-highlight-exclude>2.5 </span><span>因果图、Pairwise 与正交试验</span></h3>
+<h4 id="l2-cause-effect" class="section-heading"><span class="section-number" data-highlight-exclude>2.5.1 </span><span>因果图</span></h4>
 <p>因果图把输入条件和预期结果连起来。课件例 7 测试文件修改功能。第一列的字符必须是 <code>A</code> 或 <code>B</code>，第二列必须是数字，两列都合格才修改文件。</p>
 <figure class="slide-image" id="slide-cause-effect-file">
   <div class="slide-images"><div class="slide-tile">
@@ -564,7 +567,7 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 <tr><td><code>DY</code></td><td>否</td><td>否</td><td>打印 <code>X1</code> 和 <code>X2</code></td></tr>
 </tbody></table></div>
 <p>课件把第一列分成 <code>A</code>、<code>B</code> 和其他字符，第二列分成数字和非数字，得到六种可行组合。把图中每种组合的结果填进决策表，再给每列选一组具体字符。</p>
-<h4 id="l2-pairwise">Pairwise（二因子组合覆盖）</h4>
+<h4 id="l2-pairwise" class="section-heading"><span class="section-number" data-highlight-exclude>2.5.2 </span><span>Pairwise（二因子组合覆盖）</span></h4>
 <p>目标是任取两个因素，它们的每一种可行取值对都至少出现在一条用例中。课程作业的三个因素是中文输入法模式（2 种）、虚拟键盘（3 种）、皮肤（3 种），完整组合需要 18 条。若三因素独立，可以用 9 条覆盖：每种虚拟键盘运行 3 种皮肤，输入法模式如下安排。每行、每列都同时出现两种模式，因此覆盖模式与另外两因素的取值对。</p>
 <div class="table-wrap"><table>
 <caption>三因素的 9 条 Pairwise 用例，每格代表一条</caption>
@@ -575,7 +578,7 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 <tr><th scope="row">特殊符号</th><td>拼音</td><td>五笔拼音</td><td>拼音</td></tr>
 </tbody></table></div>
 <p>虚拟键盘和皮肤已有 9 种取值对，每条只能覆盖其中一对，故本例至少要 9 条。若三因素同时作用时才出现关键缺陷，应为相应三元组合添加专项用例。</p>
-<h4 id="l2-orthogonal">正交试验</h4>
+<h4 id="l2-orthogonal" class="section-heading"><span class="section-number" data-highlight-exclude>2.5.3 </span><span>正交试验</span></h4>
 <p>课件例 12 测试查询功能。姓名、身份证号、手机号是三个<strong>因素</strong>，也就是要改变的三个输入项。每一项有两个<strong>水平</strong>，也就是「填」和「不填」。课件用 <code>0</code> 表示填，<code>1</code> 表示不填。每一行是一条用例，三个数字按姓名、身份证号、手机号的顺序读。</p>
 <div class="table-wrap"><table>
 <caption>查询功能的四条正交试验用例</caption>
@@ -588,7 +591,7 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 </tbody></table></div>
 <p>竖着看，每列都是「填」两次、「不填」两次。再只看姓名和身份证号两列，四行分别是「都填、只填姓名、只填身份证号、都不填」，每种搭配恰好一次。换成任意另外两列，四种搭配也各出现一次。这就是正交表的均衡。</p>
 <p>Pairwise 关注每种可行的两项搭配是否至少出现一次。正交表还要求任意两列的各个搭配出现次数相等，这四行在本例里同时满足两者。课件另外补了 <code>111</code>，专门测三项全不填，所以一共是五条用例。如果某种三项组合有专门的业务规则，也要针对那一组合补测。</p>
-<h4 id="l2-orthogonal-input-method">把输入法的 Pairwise 用例排成正交表</h4>
+<h5 id="l2-orthogonal-input-method" class="section-heading"><span class="section-number" data-highlight-exclude>2.5.3.1 </span><span>把输入法的 Pairwise 用例排成正交表</span></h5>
 <p>在三项设置可以自由组合的前提下，原来的 9 条用例已经覆盖所有两项搭配。按同样的 3×3 布局，每格在原有输入法模式之外再测另一种模式。斜线前是原来的用例，斜线后是补测的用例。例如左上角用同一套「全角字符＋默认」设置，分别测一次拼音和五笔拼音。9 格各测两次，共 <strong>18 条用例</strong>。</p>
 <div class="table-wrap"><table>
 <caption>输入法的 18 条正交试验用例，每格代表两条</caption>
@@ -611,7 +614,7 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 <p>五笔拼音的平均耗时看起来更长，是因为它测到较慢的中国风皮肤的比例更高。用 18 条的表，两种模式在每种皮肤下都测 3 次，平均耗时都是 <strong>120 ms</strong>。用平均耗时比较输入法模式的影响时，正交表让两种模式在相同的皮肤和键盘配比下接受测试。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-2.pdf#page=73">第 2 讲 PDF 第 73 页起，因果图</a> · <a href="materials/sttp-slides-2.pdf#page=90">第 90 页起，Pairwise</a> · <a href="materials/sttp-slides-2.pdf#page=105">第 105 页起，正交试验</a> · <a href="materials/sttp-slides-2.pdf#page=119">第 119 页，查询功能例题</a> · <a href="materials/sttp-slides-2.pdf#page=131">第 131 页，中文输入法作业</a></p>
 
-<h3 id="l2-quiz">自测</h3>
+<h3 id="l2-quiz" class="section-heading"><span class="section-number" data-highlight-exclude>2.6 </span><span>自测</span></h3>
 <details><summary>概念题｜化简后为无关条件的参数还需要测边界吗？</summary><p>如果题目只要求覆盖化简后的规则，用例只需各命中一条规则。如果同时要求边界覆盖，仍要安排能观察到边界行为的规则和输入。例如 P=Y 时维修动作固定为优先，想检查运行时间 6 年的阈值，应让 P=N、R=N，再比较运行时间等于 6 和刚超过 6 的两个输入。</p></details>
 <details><summary>应用题｜满 200 元或有包邮券就免邮。画出并化简决策表，给代表用例。</summary><p>记 M 为金额 ≥200，C 为使用有效包邮券，完整四列 <code>YY、YN、NY、NN</code> 的动作依次为免邮、免邮、免邮、收邮费。将前两列合为 <code>Y–</code>，保留 <code>NY</code>、<code>NN</code>。可用 200 元无券、199.99 元有券、199.99 元无券，对应免邮、免邮、收邮费，并覆盖金额门槛的相邻有效输入。</p></details>
 <details><summary>应用题｜怎样为“求下一日”建立决策表？</summary><p>先处理日期合法性。对合法日期，按“是否为本月最后一天”“是否为 12 月”分三列结果。普通日为日加一，月末且月份为 1–11 变成次月 1 日，12 月 31 日变成次年 1 月 1 日。判定月末时再把月份和闰年规则细化。代表值可以选 4 月 29/30 日、非闰年 2 月 28 日、闰年 2 月 28/29 日、12 月 31 日及非法日期，顺着每个分支求出预期下一日。</p></details>
@@ -625,13 +628,13 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
     <h2 id="title-3">常用的软件测试方法（二）</h2>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l3-homework">按图设计覆盖用例</a>（02:08–03:13）</p>
-  <h3 id="l3-cfg">从程序画出控制流图</h3>
+  <h3 id="l3-cfg" class="section-heading"><span class="section-number" data-highlight-exclude>3.1 </span><span>从程序画出控制流图</span></h3>
 <p>白盒测试从程序内部结构设计用例。控制流图（CFG）把可能连续执行的语句画成结点，把控制转移画成有向边。判定结点通常分出真、假两条边，处理完后可以汇合。一条执行路径是一次运行经过的结点或边的顺序。输入值必须能让这条路径发生。</p>
 <p>注意控制流与数据流的联系。控制流回答“这次走了哪条路”，数据流追踪变量在哪里定义、怎样传播、什么时候使用。前面分支若修改了变量，后面判定应依据更新后的值。做题时保留每个赋值前后的状态，才能从想覆盖的边推回实际输入。</p>
 <p>测试充分性可以按指定覆盖域量化。覆盖率等于已覆盖项数除以应覆盖项数。分母可以是语句、判定结果、原子条件取值等。另行记录不可行的项和理由。判定表达式包含多个原子条件时，例如 <code>a &gt; 0 &amp;&amp; b &gt; 0</code>，整个表达式是一个判定，两次比较是两个原子条件。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-3.pdf#page=8">第 3 讲 PDF 第 8 页起，控制流分析</a> · <a href="materials/sttp-slides-3.pdf#page=23">第 23 页起，测试充分性</a></p>
 
-<h3 id="l3-coverage">六种逻辑覆盖怎样区分</h3>
+<h3 id="l3-coverage" class="section-heading"><span class="section-number" data-highlight-exclude>3.2 </span><span>六种逻辑覆盖怎样区分</span></h3>
 <div class="table-wrap"><table>
 <caption>每种准则需要在答题纸上证明什么</caption>
 <thead><tr><th scope="col">覆盖准则</th><th scope="col">要求</th><th scope="col">用单个判定 D = A ∧ B 示例</th></tr></thead>
@@ -643,7 +646,7 @@ html:has(#slide-viewer[open]) { overflow: hidden; }
 <tr><th scope="row">条件组合覆盖</th><td>对每个判定分别覆盖原子条件的所有可行组合。</td><td>TT、TF、FT、FF。两个判定各有两条件时，各自检查四组合。</td></tr>
 <tr><th scope="row">修正的条件／判定覆盖（MC/DC）</th><td>每个原子条件都能独立改变判定结果。按课堂做法，为每个条件给一对用例，固定该判定内的其他条件，只改变它，同时使判定翻转。</td><td>TT 与 FT 证明 A 独立，TT 与 TF 证明 B 独立，合计 3 条。</td></tr>
 </tbody></table></div>
-<h4 id="l3-statement-vs-decision">执行过每条语句，就走过每条分支了吗？</h4>
+<h4 id="l3-statement-vs-decision" class="section-heading"><span class="section-number" data-highlight-exclude>3.2.1 </span><span>执行过每条语句，就走过每条分支了吗？</span></h4>
 <p>在课堂的常规控制流图中，各判定的真、假出口都走过，就会执行这些出口所通向的可执行语句。也就是说，<strong>100% 判定覆盖能推出 100% 语句覆盖</strong>。把箭头倒过来，就是问「所有语句都执行过，是否也意味着每个判定的真、假分支都走过？」下面一条用例就能说明区别。</p>
 <pre><code>if x &gt; 0:
     print("正数")
@@ -651,7 +654,7 @@ print("结束")</code></pre>
 <p>只测 <code>x = 1</code> 时，条件为真，两条 <code>print</code> 都执行，所以语句覆盖达到 <strong>100%</strong>。这个 <code>if</code> 有真、假两个可能结果，目前只测到了真，所以判定覆盖是 <strong>50%</strong>。代码里没有写 <code>else</code>，条件为假时照样有一条路可走，就是跳过第一条 <code>print</code>，直接打印「结束」。</p>
 <p>再测一次 <code>x = 0</code>，就走到了这条假分支。两条用例合在一起，判定覆盖才达到 <strong>100%</strong>。</p>
 <p>表中 <code>TT、TF</code> 证明判定覆盖不推出条件覆盖，因为 A 始终为 T。<code>TF、FT</code> 证明条件覆盖不推出判定覆盖。<code>TT、FF</code> 虽满足条件／判定覆盖，却无法用于证明单个条件的独立影响。</p>
-<h4 id="l3-short-circuit">纸上能算出真假，程序实际算了吗？</h4>
+<h4 id="l3-short-circuit" class="section-heading"><span class="section-number" data-highlight-exclude>3.2.2 </span><span>纸上能算出真假，程序实际算了吗？</span></h4>
 <p>给定同一组输入，可以先在纸上把每个条件分别算成真或假，这里称为<strong>抽象真值</strong>。程序运行时，C 会先算左边。如果左边已经决定了整个表达式的真假，程序就跳过右边的计算，这叫<strong>短路求值</strong>。</p>
 <p>课件第 43 页的例子是 <code>x &lt; 0 or y &lt; 0</code>。令 <code>A = (x &lt; 0)</code>、<code>B = (y &lt; 0)</code>，把课件里的 <code>or</code> 换成 C 的 <code>||</code>，就是 <code>(x &lt; 0) || (y &lt; 0)</code>。看图右侧，课件把 <code>(-3, 2)</code> 的两项条件记为 <code>TF</code>。</p>
 <figure class="slide-image" id="slide-condition-coverage-short-circuit">
@@ -672,11 +675,11 @@ print("结束")</code></pre>
 </tbody></table></div>
 <p><strong>同一组用例，为什么结论会变？</strong> 图里的 T2 用前两种输入。按课件表格的记法，<code>TF</code> 和 <code>FT</code> 让 A、B 都分别出现过真和假，所以条件覆盖充分。若只统计 C 实际求到的值，B 只取到过真，还缺一次实际求出的假，四项目标只覆盖了三项，覆盖率是 <strong>75%</strong>。补测 <code>(4, 2)</code> 后，左边先求出假，右边也实际求出假。这一条补上了 B 为假的结果，也走到了整个判定的假分支。</p>
 <p><strong>再看作业里的「且」。</strong> 对 <code>(x &gt; 0) &amp;&amp; (y &gt; 0)</code>，左边一为假就可以决定全式为假，右边会被跳过。例如下方作业的 H3 中 <code>x = 0, y = 1</code>，纸上记录为 <code>FT</code>，实际执行记录为 <code>F、未求值</code>。做课件式真值题时，可把每项的逻辑值列出来。看实际覆盖报告时，应按工具口径处理未求值的条件。<a href="#l3-homework">查看下方作业推演</a></p>
-<p>做最少用例题时，先列各次运行要覆盖的目标；再根据先后顺序推导状态和真值；最后证明无法更少。例如一个判定在一次运行中只执行一次，判定覆盖至少要两条；每次只会出现一个原子组合，而题目有四个可行组合，组合覆盖至少要四条。</p>
+<h4 id="l3-minimum-cases" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>3.2.3 </span><span>怎样判断用例已经最少</span></h4><p>做最少用例题时，先列各次运行要覆盖的目标；再根据先后顺序推导状态和真值；最后证明无法更少。例如一个判定在一次运行中只执行一次，判定覆盖至少要两条；每次只会出现一个原子组合，而题目有四个可行组合，组合覆盖至少要四条。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-3.pdf#page=32">第 3 讲 PDF 第 32–63 页，六种覆盖及其关系</a></p>
 
-<h3 id="l3-homework">课后作业完整推导｜课件第 127 页</h3>
-<p>输入是 <code>x, y, z</code>。原图先判定 D1，再判定 D2，最后都执行 <code>z=z+y</code>。D1 的原子条件 A、B 是 <code>x&gt;0</code>、<code>y&gt;0</code>。D2 的原子条件 C、D 是 <code>x&gt;1</code>、<code>z₁&gt;1</code>，其中 z₁ 是 D1 处理后的值。</p>
+<h3 id="l3-homework" class="section-heading"><span class="section-number" data-highlight-exclude>3.3 </span><span>课后作业完整推导｜课件第 127 页</span></h3>
+<h4 id="l3-homework-read" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>3.3.1 </span><span>读流程图与判定条件</span></h4><p>输入是 <code>x, y, z</code>。原图先判定 D1，再判定 D2，最后都执行 <code>z=z+y</code>。D1 的原子条件 A、B 是 <code>x&gt;0</code>、<code>y&gt;0</code>。D2 的原子条件 C、D 是 <code>x&gt;1</code>、<code>z₁&gt;1</code>，其中 z₁ 是 D1 处理后的值。</p>
 <figure class="slide-image" id="slide-coverage-homework">
   <div class="slide-images"><div class="slide-tile">
   <button class="slide-enlarge" type="button" hidden data-enlarge="课后作业原图" aria-label="放大图 · 课后作业原图">放大图</button>
@@ -705,7 +708,7 @@ print("结束")</code></pre>
   <span class="chart-stop">结束</span>
 </div>
 <figcaption>按课件第 127 页重绘，a–h 保留原图边名。D1 为真时 x 大于 0，除法有定义，表中除法都能整除。</figcaption></figure>
-<div class="table-wrap"><table>
+<h4 id="l3-homework-trace" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>3.3.2 </span><span>逐条推演输入和执行路径</span></h4><div class="table-wrap"><table>
 <caption>作业用例推演，AB 与 CD 为原子条件组合</caption>
 <thead><tr><th scope="col">用例</th><th scope="col">(x,y,z)</th><th scope="col">AB</th><th scope="col">D1</th><th scope="col">D1 后 z₁</th><th scope="col">CD</th><th scope="col">D2</th><th scope="col">D2 后 z₂</th><th scope="col">最终 z₂+y</th><th scope="col">边路径</th></tr></thead>
 <tbody>
@@ -716,7 +719,7 @@ print("结束")</code></pre>
 <tr><th scope="row">H5</th><td>(2,1,0)</td><td>TT</td><td>T</td><td>0</td><td>TF</td><td>T</td><td>1</td><td>2</td><td><code>abdegh</code></td></tr>
 <tr><th scope="row">H6</th><td>(1,0,0)</td><td>TF</td><td>F</td><td>0</td><td>FF</td><td>F</td><td>0</td><td>0</td><td><code>acfh</code></td></tr>
 </tbody></table></div>
-<div class="table-wrap"><table>
+<h4 id="l3-homework-minimum" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>3.3.3 </span><span>按覆盖准则挑选最少用例</span></h4><div class="table-wrap"><table>
 <caption>同一程序在不同准则下的最小用例集</caption>
 <thead><tr><th scope="col">准则</th><th scope="col">用例</th><th scope="col">充分性与最少性</th></tr></thead>
 <tbody>
@@ -727,10 +730,10 @@ print("结束")</code></pre>
 <tr><th scope="row">条件组合</th><td>4 条 H1–H4</td><td>对每个判定，四种组合各出现一次。每次对同一判定最多贡献一个组合。</td></tr>
 <tr><th scope="row">MC/DC</th><td>3 条 H5、H6、H3</td><td>D1 的 AB 分别 TT、TF、FT，比较 H5／H3 证明 A、H5／H6 证明 B。D2 的 CD 分别 TF、FF、FT，比较 H5／H6 证明 C、H3／H6 证明 D。用两条至多提供一对独立影响证据，无法证明两个条件均独立。</td></tr>
 </tbody></table></div>
-<p>如果题目明确按 C 的实际求值统计条件，H1、H4 无法让 B、D 都求出 T 和 F。可改用 H5、H6、H3。B 在 H5、H6 中分别实际为 T 和 F，D 在 H3、H6 中分别实际为 T 和 F，A、C 也各取两值。此口径下，至少三条，因为两个不同的 B 值需要先两次让 A 为真，再有一条让 A 为假。</p>
+<h4 id="l3-homework-evaluation" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>3.3.4 </span><span>按实际求值统计时怎样调整用例</span></h4><p>如果题目明确按 C 的实际求值统计条件，H1、H4 无法让 B、D 都求出 T 和 F。可改用 H5、H6、H3。B 在 H5、H6 中分别实际为 T 和 F，D 在 H3、H6 中分别实际为 T 和 F，A、C 也各取两值。此口径下，至少三条，因为两个不同的 B 值需要先两次让 A 为真，再有一条让 A 为假。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-3.pdf#page=127">第 3 讲 PDF 第 127 页，控制流覆盖作业</a></p>
 
-<h3 id="l3-thinking">同类题对照｜课件第 94 页</h3>
+<h3 id="l3-thinking" class="section-heading"><span class="section-number" data-highlight-exclude>3.4 </span><span>同类题对照｜课件第 94 页</span></h3>
 <p>这一题只有 <code>x, y</code> 两个输入，赋值在<strong>假支</strong>。D1 为 <code>(x&gt;0) AND (y&gt;10)</code>，假时执行 <code>y=y/x</code>。D2 为 <code>(x&lt;−10) OR (y₁&lt;0)</code>，假时执行 <code>y=−(y₁+x)</code>。下表使用非零 x、可整除的输入，按课件抽象真值统计。AB 对应 D1 的两个条件，CD 对应 D2 的两个条件。</p>
 <figure class="slide-image" id="slide-coverage-thinking">
   <div class="slide-images"><div class="slide-tile">
@@ -752,12 +755,12 @@ print("结束")</code></pre>
 <p>语句覆盖最少 1 条 Q1，两次赋值都执行。判定覆盖最少 2 条 Q2、Q4，两判定各出现真假。条件覆盖最少 2 条 Q1、Q4，AB 从 TF 变 FT，CD 从 FF 变 TT，四个原子条件各出现真假，此时 D1 却始终为假。条件组合覆盖最少 4 条 Q2–Q5，逐判定核对四种组合，均各出现一次。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-3.pdf#page=94">第 3 讲 PDF 第 94 页，控制流覆盖思考题</a></p>
 
-<h3 id="l3-paths">圈复杂度与基本路径</h3>
+<h3 id="l3-paths" class="section-heading"><span class="section-number" data-highlight-exclude>3.5 </span><span>圈复杂度与基本路径</span></h3>
 <p>在一个连通、按二分判定绘制的控制流图中，圈复杂度 <code>V(G)=E−N+2</code>，也等于二分判定结点数加一。E 是有向边数，N 是结点数。一般图用 <code>V(G)=E−N+2P</code>，这里 P 是连通分量数。</p>
 <p>第 127 页作业图把每个复合判定当一个结点，有 8 条边、7 个结点，因此 <code>V(G)=8−7+2=3</code>。可先取 <code>acfh</code>，再取 <code>abdfh</code> 引入边 b、d，最后取 <code>acegh</code> 引入边 e、g。具体输入可分别取 (0,0,0)、(1,1,1)、(2,0,0)。基本路径集提供独立路径覆盖，完整路径覆盖还要求其他可行路径，带循环的程序可能有大量甚至无界的路径。</p>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-3.pdf#page=77">第 3 讲 PDF 第 77–89 页，基本路径、度量与测试</a></p>
 
-<h3 id="l3-other">其他典型的软件测试方法</h3>
+<h3 id="l3-other" class="section-heading"><span class="section-number" data-highlight-exclude>3.6 </span><span>其他典型的软件测试方法</span></h3>
 <div class="table-wrap"><table>
 <caption>从经验、模型、缺陷和场景再找测试线索</caption>
 <thead><tr><th scope="col">方法</th><th scope="col">怎样得到用例</th><th scope="col">例子</th></tr></thead>
@@ -769,7 +772,7 @@ print("结束")</code></pre>
 </tbody></table></div>
 <p class="source-note">课件出处 <a href="materials/sttp-slides-3.pdf#page=95">第 3 讲 PDF 第 95 页起，其他典型方法</a></p>
 
-<h3 id="l3-quiz">自测</h3>
+<h3 id="l3-quiz" class="section-heading"><span class="section-number" data-highlight-exclude>3.7 </span><span>自测</span></h3>
 <details><summary>概念题｜判定 A ∨ B 的两条用例是 TF、FT。哪些准则已满足？</summary><p>A、B 均取过 T 和 F，满足抽象条件覆盖。两次判定都为 T，缺少假支，因此未达到判定覆盖。也没有覆盖全部条件组合，当前用例间同时改变两个原子条件，不能作为独立影响的证据。</p></details>
 <details><summary>应用题｜在第 127 页作业图中，输入 (1,1,1) 经过哪些边，输出什么？</summary><p>AB=TT，走 a、b、d，完成 z=1/1=1。随后 x&gt;1、z&gt;1 均为假，走 f，最后执行 z=1+1=2，沿 h 结束。路径是 <code>abdfh</code>。</p></details>
 <details><summary>应用题｜第 94 页输入 (−12,24) 时，第二判定为什么为真？</summary><p>D1 的 AB=FT，因此走假支，y₁=24/(−12)=−2。D2 中 x&lt;−10 已为真，按抽象真值 y₁&lt;0 也为真，D2 取真并跳过第二次赋值，最终 y 为 −2。若用 C 的短路求值，第二个条件此时可以直接跳过。</p></details>
@@ -783,7 +786,7 @@ print("结束")</code></pre>
     <h2 id="title-4">软件生命周期相关测试（一）</h2>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l4-rehearsal">单元、集成与测试预言</a>（03:13–03:40）</p>
-  <h3 id="l4-v-model">开发阶段与测试层级怎样对应</h3>
+  <h3 id="l4-v-model" class="section-heading"><span class="section-number" data-highlight-exclude>4.1 </span><span>开发阶段与测试层级怎样对应</span></h3>
 <p>从第 2 讲的黑盒用例、第 3 讲的代码覆盖往前走一步，要决定这些方法在项目的哪一层使用。<strong>测试层级</strong>按被测对象划分，<strong>测试方法</strong>说明怎样取得用例或证据。同一个单元可以同时用边界值分析和代码覆盖来检验。</p>
 <figure class="slide-image" id="slide-v-model">
   <div class="slide-images"><div class="slide-tile">
@@ -805,15 +808,15 @@ print("结束")</code></pre>
 <figcaption>V 模型的对应关系。横向看每层的测试依据，纵向看开发由粗到细、测试由小到大的典型顺序。课件图将客户验收和实施安装放在交付附近。</figcaption>
 </figure>
 <p>传统 V 模型容易让人把测试理解成编码完成后的工作。<strong>W 模型</strong>补上对需求和设计等工作产品的验证与确认，强调开发和测试并行。<strong>H 模型</strong>强调测试活动相对独立，满足就绪条件即可执行，且可以重复。课件也介绍了 X 模型、前置模型和<strong>测试驱动开发</strong>。TDD 的基本节奏是先写表达需求且当前会失败的测试，写够用的实现使之通过，再在测试保护下重构。实际项目可结合需求变更频率、可用构建和风险选用。 <a href="materials/sttp-slides-4.pdf#page=21">课件 PDF 第 21–28 页</a></p>
-<h3 id="l4-rehearsal">测试预言怎样决定用例是否通过</h3>
+<h3 id="l4-rehearsal" class="section-heading"><span class="section-number" data-highlight-exclude>4.2 </span><span>测试预言怎样决定用例是否通过</span></h3>
 <p><strong>测试预言</strong>（Test Oracle），也叫测试判定准则，是判断实际行为是否符合预期的机制。测试输入让软件产生实际结果，预言则提供独立的预期和比较规则。它可以来自需求规格、接口约定、独立计算、经确认的参考模型或专家判断。结果有合理波动时，预言也可以是一组范围、约束或统计判据。</p>
 <div class="callout"><p><strong>跟做例题。</strong>规格规定订单满 100 元减 10 元。给程序输入 105 元，根据规格独立得到预期应付 95 元，再比较实际应付金额。GTest 可用 <code>EXPECT_EQ(95, payableAfterPromotion(105))</code> 表达这个判定。若直接用同一个被测实现计算两边，代码即使同时算错也可能通过。再补输入 99 和 100，期望分别是 99 和 90，检查临界处。</p></div>
 <p><strong>放回测试实施过程。</strong>按阶段先初测主要功能和关键路径，确认构建与环境可用，之后按计划细测功能和非功能要求，最后复验修复并做回归。按对象从较小的单元逐步扩大到子系统和完整系统，判定依据也从单元接口约定扩展到系统规格与使用需求。初测可看作冒烟测试，而验收由用户或其代表围绕交付和使用需要做判断。</p>
 <p><a href="materials/sttp-slides-1.pdf#page=121">测试预言，第 1 讲课件 PDF 第 121 页</a> · <a href="materials/sttp-slides-4.pdf#page=30">测试实施，第 4 讲课件 PDF 第 30–31 页</a> · <a href="materials/sttp-slides-4.pdf#page=115">断言，第 4 讲课件 PDF 第 115–120 页</a></p>
-<h3 id="l4-unit">单元测试、驱动、桩和插桩</h3>
+<h3 id="l4-unit" class="section-heading"><span class="section-number" data-highlight-exclude>4.3 </span><span>单元测试、驱动、桩和插桩</span></h3>
 <p><strong>单元测试</strong>检验可独立测试的较小部件，如函数、类或模块。常从接口参数、局部数据结构、边界、独立路径和错误处理入手。以处理订单的模块为例，<strong>驱动</strong>代替上游调用者，主动给该模块送入订单并收集结果。<strong>桩</strong>代替模块所依赖的下游对象，例如模拟库存服务分别返回有货、缺货、超时。</p>
 <p><strong>程序插桩</strong>是在程序的适当位置放入探针，记录基本块、分支或变量等运行证据。下游替身用来控制依赖行为，覆盖探针用来观察执行。探针也可能改变时序和性能，分析性能数据时需考虑开销。GTest 的断言负责判断结果，测试夹具的准备与清理负责重复建立环境，参数化可用同一逻辑跑多组输入，GCOV/LCOV 可以报告覆盖。 <a href="materials/sttp-slides-4.pdf#page=39">课件 PDF 第 39–48 页</a> · <a href="materials/sttp-slides-4.pdf#page=53">第 53–64 页</a> · <a href="materials/sttp-slides-4.pdf#page=114">第 114–131 页</a></p>
-<h3 id="l4-integration">集成测试怎样发现接口问题</h3>
+<h3 id="l4-integration" class="section-heading"><span class="section-number" data-highlight-exclude>4.4 </span><span>集成测试怎样发现接口问题</span></h3>
 <p>已经单测通过的模块组装以后，仍可能因格式、单位、时序、协议、外部资源或错误码解释不一致而失效。以概要设计、接口定义和工作流为依据，重点检查接口、关联数据和协作流程。集成测试宜按批次组合、记录变更，失败时就可以先检查本批新增边界。</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">策略</th><th scope="col">组装顺序和替身</th><th scope="col">取舍</th></tr></thead>
@@ -826,7 +829,7 @@ print("结束")</code></pre>
 </tbody></table></div>
 <p><strong>跟做例题。</strong>订单模块将金额按“元”传递，支付接口规格要求整数“分”。两边各自单测时都使用符合自己假设的替身，可能都通过。集成前把接口参数标为 <code>amountFen</code>，写明单位和取值范围。集成时输入金额为 12 元的订单，在支付测试替身中断言收到 <code>1200</code> 分，再接入真实测试环境观察订单与支付记录是否一致。若只扣 12 分，查调用参数与接收日志即可定位到转换边界。另补支付超时情形，检查订单是否保持待确认并避免重复扣款。</p>
 <p><a href="materials/sttp-slides-4.pdf#page=75">课件 PDF 第 75–85 页</a> · <a href="materials/sttp-slides-4.pdf#page=87">第 87–105 页</a></p>
-<h3 id="l4-check">自测</h3>
+<h3 id="l4-check" class="section-heading"><span class="section-number" data-highlight-exclude>4.5 </span><span>自测</span></h3>
 <details><summary>概念题｜为何单元覆盖率达到 100% 仍要做集成测试？</summary><p>覆盖率描述已满足的代码覆盖目标。单位、协议、调用顺序和依赖交付等约定，需要在组装后检查。各单元的测试也可能使用不同的假设，单元结果无法替代集成证据。</p></details>
 <details><summary>应用题｜支付模块已完成，订单模块未完成。怎样提前开测？</summary><p>可自底向上，用驱动代替订单模块向支付模块提交请求，覆盖正常支付和超时等结果。接入真实订单模块后，复测金额单位、请求标识、回调状态等跨模块约定。如果先做订单层而支付未就绪，则给订单模块配下游桩。</p></details>
 <details><summary>应用题｜输入两个数，规格只说返回较大值。怎样为输入 (2, 7) 写测试预言？</summary><p>独立根据规格比较 2 和 7，取 7 为期望值，断言实际返回 7。若希望检查一组随机输入，也可用“结果等于某个输入且不小于任一输入”作判据。</p></details>
@@ -841,7 +844,7 @@ print("结束")</code></pre>
     <h2 id="title-5">软件生命周期相关测试（二）</h2>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l5-system">区分测试目标</a>（03:45–04:07） · <a href="#l5-usb">USB 案例和测试规范</a>（04:09–05:15）</p>
-  <h3 id="l5-system">系统测试、验收测试与回归测试</h3>
+  <h3 id="l5-system" class="section-heading"><span class="section-number" data-highlight-exclude>5.1 </span><span>系统测试、验收测试与回归测试</span></h3>
 <p><strong>系统测试</strong>把已经集成的软件放进代表性环境，与硬件、其他软件、数据和操作人员一起检查整个系统是否符合规格。除了能否实现功能，还要验证有要求的性能、可靠性、兼容性、安全性等。选测试项时查需求规格、产品说明、行业和测试标准，结合使用风险。开始前明确可用构建、环境和测试数据，结束条件可包括规定覆盖目标、缺陷处置门槛和用例执行要求。</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">名称</th><th scope="col">要回答的问题</th><th scope="col">拿 USB 来举例</th></tr></thead>
@@ -852,15 +855,15 @@ print("结束")</code></pre>
 </tbody></table></div>
 <p>对同一故障用原先失败的场景验证修复，这是<strong>确认测试</strong>。检查相同组件或相邻功能是否受修复影响，这是回归。回归可发生在单元、集成和系统层。资源充足时重跑仍适用的整套用例，资源有限时优先覆盖改动路径、调用方、高风险业务和历史故障，补上新增行为用例，再记录本轮剩余风险。课件把合同验收、用户验收和现场验收列为典型类型。</p>
 <p><a href="materials/sttp-slides-5-s.pdf#page=12">课件 PDF 第 12–17 页</a> · <a href="materials/sttp-slides-5-s.pdf#page=45">回归测试从第 45 页起</a> · <a href="materials/sttp-slides-5-s.pdf#page=83">验收测试第 83–88 页</a></p>
-<h3 id="l5-thread">从系统状态和场景找测试线索</h3>
+<h3 id="l5-thread" class="section-heading"><span class="section-number" data-highlight-exclude>5.2 </span><span>从系统状态和场景找测试线索</span></h3>
 <p>把明确的需求对应到用例。遇到文字需求不够具体时，可先把被测系统画成有限状态机。<strong>状态</strong>表示系统当前处境，<strong>事件</strong>引起状态变化，并产生可观察响应。<strong>原子系统功能</strong>（ASF）是系统层可观察的一段行为，从一次输入事件起，到相应输出事件结束。在 ASF 图上，结点表示 ASF，边表示执行顺序。<strong>线索</strong>是在这个图中从源到汇的一条路径，可落实成一组输入和预期响应。</p>
 <figure class="diagram">
 <p>未连接 ⟶ 接入并识别 ⟶ 挂载 ⟶ 写入并核对 ⟶ 安全移除 ⟶ 重连挂载 ⟶ 读取并比对</p>
 <figcaption>USB 正常使用的状态线索。还要补充拒绝、超时、空间耗尽等分支，再明确每条测试覆盖哪些需求、状态或迁移。</figcaption>
 </figure>
 <p><a href="materials/sttp-slides-5-s.pdf#page=19">课件 PDF 第 19–32 页</a></p>
-<h3 id="l5-usb">跟做例题｜把 USB 移动存储需求写成测试方案、规范和用例</h3>
-<p>USB 设备驱动是操作系统的一部分。课件示例同时考虑安装、功能、性能和兼容性，功能项又拆成识别、卷标、格式化、读写、权限、挂载等。用例可通过应用或操作系统界面激励系统，再观察驱动与文件系统、硬件的协作结果。比较不同文件系统、设备型号或接口时，要记录每条用例的具体组合。</p>
+<h3 id="l5-usb" class="section-heading"><span class="section-number" data-highlight-exclude>5.3 </span><span>跟做例题｜把 USB 移动存储需求写成测试方案、规范和用例</span></h3>
+<h4 id="l5-usb-plan" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>5.3.1 </span><span>从测试需求到方案和规范</span></h4><p>USB 设备驱动是操作系统的一部分。课件示例同时考虑安装、功能、性能和兼容性，功能项又拆成识别、卷标、格式化、读写、权限、挂载等。用例可通过应用或操作系统界面激励系统，再观察驱动与文件系统、硬件的协作结果。比较不同文件系统、设备型号或接口时，要记录每条用例的具体组合。</p>
 <figure class="slide-image" id="slide-usb-requirements">
   <div class="slide-images"><div class="slide-tile">
   <button class="slide-enlarge" type="button" hidden data-enlarge="测试需求清单原图" aria-label="放大图 · 测试需求清单原图">放大图</button>
@@ -876,7 +879,7 @@ print("结束")</code></pre>
 <tr><td>设备类测试规范</td><td>以后同类产品按什么共同规则测？</td><td>规定适用产品和术语，按安装、接口、功能、性能、兼容性列基础要求，约定测试方法、测量口径、记录字段和判定依据。一个型号用自己的配置和数据执行该规范。</td></tr>
 <tr><td>用例与执行证据</td><td>具体怎样复现，凭什么判定？</td><td>为每条用例登记关联需求、前提、环境、步骤、输入和预期，执行后记录实际结果、时间、日志及缺陷号。</td></tr>
 </tbody></table></div>
-<p><strong>用例 TC-USB-01｜正常写入、安全移除后重读。</strong>追踪 F1、F2。前提是测试机装有待测版本，专用 U 盘已用约定文件系统初始化，剩余空间足够，记录系统与驱动版本、接口、设备标识、文件系统类型。输入为内容固定的 <code>sample.bin</code>（1 MiB），先在本地主机记录文件长度和 SHA-256。</p>
+<h4 id="l5-usb-safe-remove" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>5.3.2 </span><span>验证写入后的数据完整性</span></h4><p><strong>用例 TC-USB-01｜正常写入、安全移除后重读。</strong>追踪 F1、F2。前提是测试机装有待测版本，专用 U 盘已用约定文件系统初始化，剩余空间足够，记录系统与驱动版本、接口、设备标识、文件系统类型。输入为内容固定的 <code>sample.bin</code>（1 MiB），先在本地主机记录文件长度和 SHA-256。</p>
 <ol>
 <li>连接设备，确认识别和挂载，写入该文件并关闭文件；记录系统操作结果。</li>
 <li>按系统正常流程安全移除，等待系统报告卸载或可拔出，再断开设备。</li>
@@ -890,9 +893,9 @@ print("结束")</code></pre>
 </div></div>
   <figcaption>课件原用例 OSQD-278 逐步配对操作和预期。它检查普通用户没有 NTFS U 盘访问权限时能否得到正确提示。 <a href="materials/sttp-slides-5-s.pdf#page=109">课件原图 · 第 5 讲 PDF 第 109 页</a></figcaption>
 </figure>
-<div class="callout"><p><strong>为什么要建规范。</strong>同类设备往往有多型号、接口和文件系统，版本又会持续升级。规范把共通测试范围、方法和判定口径固定下来，方案再为当前版本和型号确定优先级及执行矩阵。课件的格式化例子还区分图形界面与不同目标文件系统。课程作业另以写入、安全移除、重连为主线，包含 32 条设计用例，文档中的初始执行状态为 Not Run。</p></div>
+<h4 id="l5-usb-specification" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>5.3.3 </span><span>什么时候需要测试规范</span></h4><div class="callout"><p><strong>为什么要建规范。</strong>同类设备往往有多型号、接口和文件系统，版本又会持续升级。规范把共通测试范围、方法和判定口径固定下来，方案再为当前版本和型号确定优先级及执行矩阵。课件的格式化例子还区分图形界面与不同目标文件系统。课程作业另以写入、安全移除、重连为主线，包含 32 条设计用例，文档中的初始执行状态为 Not Run。</p></div>
 <p><a href="materials/sttp-slides-5-s.pdf#page=103">课件 USB 案例，PDF 第 103–116 页</a> · <a href="materials/sttp-slides-5-s.pdf#page=120">课后工程实践，第 120 页</a> · <a href="materials/%E7%AC%AC4-5%E8%AE%B2%E4%BD%9C%E4%B8%9A/2026E8015082047-%E6%9E%97%E4%BF%8A%E7%83%A8-%E7%AC%AC5%E8%AE%B2-USB%E9%A9%B1%E5%8A%A8%E6%B5%8B%E8%AF%95%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3.pdf">USB 设计作业</a></p>
-<h3 id="l5-check">自测</h3>
+<h3 id="l5-check" class="section-heading"><span class="section-number" data-highlight-exclude>5.4 </span><span>自测</span></h3>
 <details><summary>概念题｜修复 USB 在重新插入后不识别的故障，要做哪两类复测？</summary><p>重现原来的设备、系统和步骤，检查原故障是否消失，这是确认测试。再检查初次挂载、正常写读、安全移除、不同受影响设备等既有流程，这是回归测试。两种检查都可在系统层进行。</p></details>
 <details><summary>应用题｜为“剩余空间不足时应明确提示，不破坏既有文件”补一条用例。</summary><p>准备专用已挂载可写的设备，保留原有文件 <code>A.bin</code> 并记录哈希，将剩余空间设置为小于新文件 <code>B.bin</code> 的体积。尝试写入 <code>B.bin</code>，记录界面与系统返回。通过条件是报告空间不足，<code>A.bin</code> 内容未变化，新增文件是否保留及其状态符合产品约定。若需求未规定部分文件的处理，先补充或确认需求。关联 F3，可另加清出空间后重新写入的恢复路径。</p></details>
 
@@ -906,13 +909,13 @@ print("结束")</code></pre>
     <h2 id="title-6">软件生命周期相关测试（三）</h2>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l6-strtrimright">C 代码审查作业</a>（05:21–05:51）</p>
-  <h3 id="l6-static">静态测试与工作产品评审</h3>
+  <h3 id="l6-static" class="section-heading"><span class="section-number" data-highlight-exclude>6.1 </span><span>静态测试与工作产品评审</span></h3>
 <p><strong>静态测试</strong>通过评审或工具分析需求、设计、代码及其他工作产品，在不执行被测软件的情况下识别其中的问题。需求里两条规则互相冲突、代码分支条件写反、数据未初始化等，都可以先找出证据。<strong>动态测试</strong>运行软件、给输入并观察输出或运行状态，例如在系统负载下测响应时间。两者可以接力，静态发现拿来补动态边界用例，动态失败再到代码中追因。</p>
 <p>工作产品评审可由作者做桌面检查，也可组织走查、技术评审或更正式的审查。走查中作者往往带着参与者顺流程查问题，正式审查更强调角色、规则、记录和跟进。审查先列清单，记录发现、位置、触发前提和影响，经修改后复核。静态工具能报告潜在线索，仍要审查其路径和调用条件。有告警时要确认真缺陷或误报，无告警时也要用接口契约核对行为。</p>
 <div class="callout"><p><strong>C 题审查顺序。</strong>先读注释和参数约定，再走空指针、空数据、常规输入的控制流。数清数组和字符串下标，追踪变量类型、资源分配、失败分支和返回所有权。答题时每项写成“位置 → 触发输入 → 实际后果 → 修法”，区分直接可达的问题与前面修复后才到达的问题。</p></div>
 <p><a href="materials/sttp-slides-6.pdf#page=24">课件 PDF 第 24–45 页</a> · <a href="materials/sttp-slides-6.pdf#page=92">通用检查清单，第 92–104 页</a> · <a href="materials/sttp-slides-6.pdf#page=107">整数求和、写日志案例，第 107–113 页</a></p>
-<h3 id="l6-strtrimright">课后必做题｜审查 StrTrimRight</h3>
-<p>先读题目的<strong>接口约定</strong>。函数从右往左删掉连续出现的空格、回车 <code>'\r'</code>、换行 <code>'\n'</code> 和制表符 <code>'\t'</code>，遇到其他字符就停止。源字符串保持原样，因此前导和中间的空格也要保留。成功返回新分配的 C 字符串，由调用者释放。失败、空串或裁剪后为空返回 <code>NULL</code>。非空指针应指向有效的 NUL 结尾字符串。</p>
+<h3 id="l6-strtrimright" class="section-heading"><span class="section-number" data-highlight-exclude>6.2 </span><span>课后必做题｜审查 StrTrimRight</span></h3>
+<h4 id="l6-strtrimright-contract" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>6.2.1 </span><span>读接口约定和原题代码</span></h4><p>先读题目的<strong>接口约定</strong>。函数从右往左删掉连续出现的空格、回车 <code>'\r'</code>、换行 <code>'\n'</code> 和制表符 <code>'\t'</code>，遇到其他字符就停止。源字符串保持原样，因此前导和中间的空格也要保留。成功返回新分配的 C 字符串，由调用者释放。失败、空串或裁剪后为空返回 <code>NULL</code>。非空指针应指向有效的 NUL 结尾字符串。</p>
 <figure class="slide-image" id="slide-strtrimright">
   <div class="slide-images"><div class="slide-tile">
   <button class="slide-enlarge" type="button" hidden data-enlarge="C 代码审查原题" aria-label="放大图 · C 代码审查原题">放大图</button>
@@ -943,7 +946,7 @@ print("结束")</code></pre>
 
     return psz;
 }</code></pre>
-<p><strong>先从入口手推。</strong>有效字符串 <code>"CPU "</code> 进入时 <code>str != NULL</code> 为真，直接返回了 <code>NULL</code>。给 <code>NULL</code> 反而继续执行 <code>strlen(NULL)</code>，违反库函数前提，属于未定义行为。修正入口后，再看 <code>"CPU \t\r\n"</code>。它的内容长度为 7，<code>str[7]</code> 是 <code>'\0'</code>，最后一个内容字符在下标 6。应从下标 6 往左依次排除 LF、CR、TAB、空格，在下标 2 的 <code>U</code> 处停止，保留 3 字节并为结果另加 NUL。</p>
+<h4 id="l6-strtrimright-trace" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>6.2.2 </span><span>手推输入并逐项定位缺陷</span></h4><p><strong>先从入口手推。</strong>有效字符串 <code>"CPU "</code> 进入时 <code>str != NULL</code> 为真，直接返回了 <code>NULL</code>。给 <code>NULL</code> 反而继续执行 <code>strlen(NULL)</code>，违反库函数前提，属于未定义行为。修正入口后，再看 <code>"CPU \t\r\n"</code>。它的内容长度为 7，<code>str[7]</code> 是 <code>'\0'</code>，最后一个内容字符在下标 6。应从下标 6 往左依次排除 LF、CR、TAB、空格，在下标 2 的 <code>U</code> 处停止，保留 3 字节并为结果另加 NUL。</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">位置</th><th scope="col">触发与后果</th><th scope="col">修法</th></tr></thead>
 <tbody>
@@ -956,9 +959,9 @@ print("结束")</code></pre>
 <tr><td>第 26–29 行，终止符</td><td>复制 <code>len</code> 个内容字节，源串终止符不在复制范围内；额外分配的字节值未定。后续字符串操作可能越界读取。</td><td>复制保留前缀，再写 <code>result[len] = '\0'</code>。</td></tr>
 <tr><td>第 10、18、26、27 行，长度类型</td><td><code>strlen</code> 返回 <code>size_t</code>。超出 <code>int</code> 范围会丢失可靠长度，若原 <code>int len</code> 恰为 <code>INT_MAX</code>，<code>len+1</code> 有符号溢出。</td><td>用 <code>size_t</code> 保存及运算长度。</td></tr>
 </tbody></table></div>
-<p><strong>整理修法。</strong>有效输入先取得长度。每次循环在长度大于零时读取末字符，遇指定字符就缩短保留前缀，遇其他字符则停。最后处理空结果、分配失败、复制和显式终止。这一过程中，索引始终落在现有内容内，源缓冲区只读。修复后用 <code>NULL</code>、空串、全特殊字符、混合后缀、前导与内部空格、无后缀、非指定空白和模拟分配失败逐项核查。</p>
+<h4 id="l6-strtrimright-retest" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>6.2.3 </span><span>修复后怎样复测</span></h4><p><strong>整理修法。</strong>有效输入先取得长度。每次循环在长度大于零时读取末字符，遇指定字符就缩短保留前缀，遇其他字符则停。最后处理空结果、分配失败、复制和显式终止。这一过程中，索引始终落在现有内容内，源缓冲区只读。修复后用 <code>NULL</code>、空串、全特殊字符、混合后缀、前导与内部空格、无后缀、非指定空白和模拟分配失败逐项核查。</p>
 <p><a href="materials/sttp-slides-6.pdf#page=125">课件原题，PDF 第 125 页</a> · <a href="materials/2026E8015082047-%E6%9E%97%E4%BF%8A%E7%83%A8-%E7%AC%AC%E5%85%AD%E8%AE%B2-%E6%80%9D%E8%80%83%E9%A2%98-%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%E8%AE%BE%E8%AE%A1.pptx">第六讲作业的完整代码审查</a></p>
-<h3 id="l6-check">自测</h3>
+<h3 id="l6-check" class="section-heading"><span class="section-number" data-highlight-exclude>6.3 </span><span>自测</span></h3>
 <details><summary>概念题｜为什么要区分原代码直接可达的错误与修复后暴露的问题？</summary><p>位置和严重性要靠确实可达的路径解释。原代码遇有效指针会先返回，扫描和复制问题目前被入口掩蔽。修入口后仍须审查后续条件，避免只修最先报错的地方。</p></details>
 <details><summary>应用题｜输入 <code>"\tA B\v \r\n"</code>，正确结果是什么？应检验什么？</summary><p>从右移除换行、回车、空格，遇 <code>\v</code>（垂直制表符）停止。结果为 <code>"\tA B\v"</code>，前导 TAB 和内部空格保留，结果有 NUL 终止且源串没变。调用者释放返回副本。这条用例能发现用 <code>isspace</code> 将删除范围扩大到垂直制表符的问题。</p></details>
 
@@ -972,7 +975,7 @@ print("结束")</code></pre>
     <h2 id="title-7">软件产品质量保证</h2>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l7-process">测试过程与改进</a>（05:51–06:13） · <a href="#l7-cma-cnas">CMA、CNAS 和盖章资质</a>（06:14–06:42）</p>
-  <h3 id="l7-rusp">第三方测试为什么关注就绪可用软件产品</h3>
+  <h3 id="l7-rusp" class="section-heading"><span class="section-number" data-highlight-exclude>7.1 </span><span>第三方测试为什么关注就绪可用软件产品</span></h3>
 <p>第一方通常是供方，第二方通常是购买者或使用方，第三方是相对于供需双方独立的机构。第三方依据约定范围、标准和测试证据出具报告，方便双方讨论可核验的产品质量。<strong>就绪可用软件产品</strong>（RUSP）通常是已形成通用产品、可直接购买或下载的套装软件，购买方通常无法决定产品特征。它可能包含安装包、官网或包装上的产品说明，以及用户和管理员文档。</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">课件所用标准</th><th scope="col">提供的依据</th><th scope="col">用在何处</th></tr></thead>
@@ -982,7 +985,7 @@ print("结束")</code></pre>
 </tbody></table></div>
 <p>例如商用备份软件的官网宣称“支持增量备份”，产品说明应交代可使用的系统与限制，用户文档应有备份及恢复步骤。产品测试要验证增量备份确实保存所需改动，还要验证按说明恢复后得到正确的数据。报告记录测试到哪个版本、平台、情形和结果。八项特性与子特性在第 8–10 讲继续展开。</p>
 <p><a href="materials/sttp-slides-7-s.pdf#page=10">课件 PDF 第 10–15 页</a></p>
-<h3 id="l7-process">测试流程怎样把需求追到报告</h3>
+<h3 id="l7-process" class="section-heading"><span class="section-number" data-highlight-exclude>7.2 </span><span>测试流程怎样把需求追到报告</span></h3>
 <ol>
 <li><strong>准备与立项。</strong>确认委托目标、被测版本、材料齐备程度、角色和配置。</li>
 <li><strong>需求分析。</strong>从用户目的、产品说明、标准和风险提取测试项，把可测与待确认内容分别记录，为测试项排优先级。</li>
@@ -994,7 +997,7 @@ print("结束")</code></pre>
 <p>一个可追溯的例子是“需求 REQ-07 可从备份恢复 → 测试项恢复正确性 → TC-12 备份后修改文件再恢复 → 对比文件和日志 → 汇总到报告”。测试管理工具 TestLink 可管理需求及用例，缺陷管理工具 Mantis 可记录、分派和跟踪问题，虚拟机可以帮助固定版本与环境。它们各自管理不同的证据。</p>
 <p>过程改进解决“测试怎样持续做得更稳定”。PDCA 依次计划、执行、检查和处理。TMMi 提供五级成熟度框架，从初始级逐步走向管理、定义、度量和优化。CTP 聚焦影响组织成效的核心测试过程，找薄弱环节并优先改。例如重复出现无法复现的缺陷，可先增加版本、输入与环境字段，比较改进前后的复现率，再决定保留或调整。</p>
 <p><a href="materials/sttp-slides-7-s.pdf#page=19">第三方测试实施，PDF 第 19–113 页</a> · <a href="materials/sttp-slides-7-s.pdf#page=116">过程改进，第 116–153 页</a> · <a href="materials/sttp-slides-7-s.pdf#page=189">工程实践，第 189 页起</a></p>
-<h3 id="l7-cma-cnas">CMA 与 CNAS 的用途、范围和报告标志</h3>
+<h3 id="l7-cma-cnas" class="section-heading"><span class="section-number" data-highlight-exclude>7.3 </span><span>CMA 与 CNAS 的用途、范围和报告标志</span></h3>
 <p>两种体系都评价机构的管理和技术能力，但颁发者、性质和用途不同。产品的某项测试通过，只表明该项测试得到符合预期的结果，机构能否使用标志还要看其获准范围和标志规则。</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">要点</th><th scope="col">CMA</th><th scope="col">CNAS</th></tr></thead>
@@ -1008,7 +1011,7 @@ print("结束")</code></pre>
 <p><strong>跟做例题。</strong>委托书要求“供应商提交携带 CMA 标志的软件性能检测报告”。机构甲有该项目的 CNAS 认可。机构乙同时有 CMA 与 CNAS，但其 CMA 能力附表只列功能性测试。先查委托用途和具体项目，再读相应能力附表。按现有信息，甲缺少委托要求的 CMA 能力凭据，乙的 CMA 范围也没覆盖性能检测。若另有机构的有效 CMA 范围覆盖所需对象和方法，再核对它的报告签发和标志。客户另有跨境采信要求时，可另查 CNAS 认可范围及相关互认安排。</p>
 <div class="callout"><p><strong>考场写法。</strong>把“谁发、评什么、什么性质、何时能用标志”写全。谈报告效力时写明用途、有效范围和适用规则。课件第 179 页把“两种带标志的报告都可作为执法依据”设为辨析题，判断要看实际要求。</p></div>
 <p><a href="materials/sttp-slides-7-s.pdf#page=157">CNAS，课件 PDF 第 157–166 页</a> · <a href="materials/sttp-slides-7-s.pdf#page=168">CMA，第 168–176 页</a> · <a href="materials/sttp-slides-7-s.pdf#page=177">对比表及思考题，第 177–179 页</a> · <a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/rkjcs/art/2024/art_d3ccd34c96e7467a8e3e2c2f3003f781.html">市场监管总局资质认定管理办法</a> · <a href="https://www.cnas.org.cn/rkgf/sdyhcjgrk/rkgz/tygz/art/2024/art_811443680.html">CNAS 标识使用规则</a></p>
-<h3 id="l7-check">自测</h3>
+<h3 id="l7-check" class="section-heading"><span class="section-number" data-highlight-exclude>7.4 </span><span>自测</span></h3>
 <details><summary>概念题｜课程中的两个 GB/T 25000 标准各解决什么问题？</summary><p>第 10 部分给质量概念和质量模型，回答从哪些维度理解质量。第 51 部分针对就绪可用软件产品，规定产品说明、用户文档、软件质量及测试文档等要求，落到如何检查和记录。</p></details>
 <details><summary>应用题｜一家实验室展示了两个资格标志。客户据此能直接认定所需项目符合要求吗？</summary><p>先查合同和使用场景，明确要求哪个体系，再查证书状态、能力附表中的检测对象、项目、方法以及实际报告。标志数量无法替代对具体项目、范围和规则的核对。</p></details>
 
@@ -1023,7 +1026,7 @@ print("结束")</code></pre>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l8-model">八大质量特性</a>（06:42–07:52）</p>
   <p class="intro">这一讲从三个角度看同一产品：它能完成什么任务，完成任务要花多少时间和资源，以及和其他产品一起使用时能否正常工作。</p>
-<h3 id="l8-model">先建立八大质量特性的地图</h3>
+<h3 id="l8-model" class="section-heading"><span class="section-number" data-highlight-exclude>8.1 </span><span>先建立八大质量特性的地图</span></h3>
 <p>课堂使用 <strong>GB/T 25000.10-2016</strong> 讨论产品质量，第 8–10 讲把八项产品质量特性展开成可以观察和评价的子特性。下表可跨讲查找。各讲按课件列入相应的“依从性”，应查明具体适用标准、约定或法规及其证据。使用质量模型另有自己的特性，本表用于回答产品质量问题。<a href="materials/sttp-slides-1.pdf#page=99">课件原质量特性图 · 第 1 讲 PDF 第 99 页</a></p>
 <figure class="slide-image" id="slide-quality-model">
   <div class="slide-images"><div class="slide-tile">
@@ -1042,23 +1045,23 @@ print("结束")</code></pre>
 <tr><th scope="row"><a href="#l10-maintainability">维护性</a></th><td>维护人员找得准、改得动、改完能验证吗？</td><td>变更影响分析、用时、构建和回归结果</td></tr>
 <tr><th scope="row"><a href="#l10-portability">可移植性</a></th><td>软件换到指定环境或替换旧产品时能否继续工作？</td><td>环境矩阵、安装日志、迁移对账</td></tr>
 </tbody></table></div>
-<h3 id="l8-function">功能性与用户文档</h3>
+<h3 id="l8-function" class="section-heading"><span class="section-number" data-highlight-exclude>8.2 </span><span>功能性与用户文档</span></h3>
 <p><strong>功能完备性</strong>看功能集覆盖任务和用户目标的程度。预约系统支持创建和查询但缺少取消，属于功能有缺口。<strong>功能正确性</strong>看结果及精度是否满足要求。已经有取消入口但取消后名额没有释放，属于结果不正确。<strong>功能适合性</strong>看功能是否帮用户完成任务。已经支持批量取消，用户仍须把每项编码手抄到表单，可能需要检查工作流程是否适合目标。<strong>功能性的依从性</strong>看上述功能是否满足明确适用的规范。从用户任务反推覆盖项，再逐项验证结果，最后看组合起来能否顺畅完成任务。</p>
 <p>检查用户文档时，从文档取一项承诺，记录版本、适用环境、前置条件和操作，照步骤执行，再核对结果、限制及异常提示。文档说取消后立即释放名额，实测五分钟后才更新，记录文档与实现不一致，再根据经确认的需求确定应修改哪一方。探索式测试可以让测试人员在明确任务和时间范围下边操作边设计后续测试，并记录经过和证据。它适合补充按需求逐条执行的测试。</p>
-<h3 id="l8-performance">性能效率</h3>
+<h3 id="l8-performance" class="section-heading"><span class="section-number" data-highlight-exclude>8.3 </span><span>性能效率</span></h3>
 <p><strong>时间特性</strong>看响应时间、处理时间和吞吐率。请求从发出到收到结果用时是响应时间，吞吐率是单位时间处理的请求量。<strong>资源利用性</strong>看 CPU、内存、I/O、网络等资源使用。<strong>容量</strong>看并发用户数、数据条数等参数的上限能否满足要求。<strong>性能效率的依从性</strong>检查是否遵循指定的测试或接口规范。</p>
 <p>比较性能时先写清软件版本、硬件与网络、数据规模、并发模式和运行时长。若 120 秒内完成 2,400 个成功请求，成功吞吐率是 20 个/秒。还要记录失败数与延迟分布。P95 响应时间表示至少约 95% 的观测响应落在这个时间以内；平均值可能盖住少量很慢的请求。并发提高时可能先出现内存或 I/O 紧张，随后排队拉高延迟。测容量时可同时观察这三组指标，找出在约束范围内能支持的最大负载。</p>
-<h3 id="l8-compatibility">兼容性</h3>
+<h3 id="l8-compatibility" class="section-heading"><span class="section-number" data-highlight-exclude>8.4 </span><span>兼容性</span></h3>
 <p><strong>共存性</strong>检查产品共享环境和资源时能有效工作，也不会给同环境产品带来不利影响。把应用单独运行的结果作为基线，再和另一个应用同时运行，检查双方功能和资源变化。<strong>互操作性</strong>检查系统能交换信息且接收方能正确使用。应核对字段含义、编码、边界值和错误反馈，不能止于“文件导入成功”。<strong>兼容性的依从性</strong>关注协议、交换格式或开发接口是否满足适用规范。共存测试给双方同时运行的证据，互操作还要增加数据交换与使用的验证。</p>
 <p class="callout"><strong>课件里的桌面 OS 案例。</strong>测基准性能时，先固定软硬件、版本和负载，再分别看 CPU、内存、I/O 等系统基准以及应用操作时间。测投影仪适配时，用实际支持的接口和设备组合，观察能否识别、选中输出模式、稳定显示和正确恢复。<a href="materials/sttp-slides-8.pdf#page=140">桌面 OS 性能，PDF 第 140 页起</a> · <a href="materials/sttp-slides-8.pdf#page=198">兼容性案例，第 198 页起</a></p>
-<h3 id="l8-example">例题 · 给预约系统做一轮产品测试</h3>
+<h3 id="l8-example" class="section-heading"><span class="section-number" data-highlight-exclude>8.5 </span><span>例题 · 给预约系统做一轮产品测试</span></h3>
 <p>示例要求：用户可取消预约并释放名额；100 并发下 P95 不超过 500 ms、错误率不超过 1%；第三方日历导入预约后应保留时区。先把三个承诺拆开，再为每条设计可独立核对的测试证据。</p>
 <div class="table-wrap"><table><caption>从需求到测试判定</caption><thead><tr><th scope="col">需求与初始条件</th><th scope="col">操作与观察</th><th scope="col">判定</th></tr></thead><tbody>
 <tr><td>只剩一条已预约记录，当前空闲名额为 0。</td><td>取消后查询记录状态和剩余名额。</td><td>状态变为已取消，且空闲名额变为 1。两个断言都通过才算通过。</td></tr>
 <tr><td>固定数据规模，在规定硬件预热后启动 100 并发。</td><td>持续 10 分钟并记录总请求数、错误数和端到端延迟。</td><td>超过任一门槛即这一性能要求未满足。记录资源峰值以帮助定位。</td></tr>
 <tr><td>导出一条含上海时区的 09:00 预约。</td><td>通过指定接口导入外部日历，核对解析后时间和时区。</td><td>同一时刻应正确显示。能解析但时刻偏移仍判该互操作用例失败。</td></tr>
 </tbody></table></div>
-<details><summary>概念自测 · 吞吐率高，响应时间就一定短吗？</summary><p>不一定。吞吐率以时间段内完成的总请求数计量，响应时间按单个请求计量。系统可凭并发完成许多请求，同时个别请求在队列中等待很久。作答时写出两项的单位并解释队列等待。</p></details>
+<h3 id="l8-check" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>8.6 </span><span>自测</span></h3><details><summary>概念自测 · 吞吐率高，响应时间就一定短吗？</summary><p>不一定。吞吐率以时间段内完成的总请求数计量，响应时间按单个请求计量。系统可凭并发完成许多请求，同时个别请求在队列中等待很久。作答时写出两项的单位并解释队列等待。</p></details>
 <details><summary>应用自测 · 两个程序同时运行时都能工作，交换记录却把日期解析错了，怎样归类？</summary><p>同跑的观察与共存性有关。交换后不能正确使用日期字段属于互操作性问题。复测时固定系统版本和源记录，保存原始交换内容，并对照双方约定核对实际日期。容易失分的地方是只验证文件能否打开。</p></details>
 <p class="source-links">对应课件 <a href="materials/sttp-slides-8.pdf#page=11">第 8 讲 PDF 第 11 页起 · 用户文档</a> · <a href="materials/sttp-slides-8.pdf#page=43">第 43–54 页 · 功能性</a> · <a href="materials/sttp-slides-8.pdf#page=98">第 98–108 页 · 性能效率</a> · <a href="materials/sttp-slides-8.pdf#page=170">第 170–176 页 · 兼容性</a></p>
   <nav class="chapter-end" aria-label="第 8 讲阅读导航">
@@ -1072,7 +1075,7 @@ print("结束")</code></pre>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l9-reliability">可靠性例子</a>（07:51–08:42）</p>
   <p class="intro">沿用预约服务。用户会不会操作、服务会不会中断、数据和操作是否受到保护，是三个不同的评价问题。</p>
-<h3 id="l9-usability">易用性怎样分类</h3>
+<h3 id="l9-usability" class="section-heading"><span class="section-number" data-highlight-exclude>9.1 </span><span>易用性怎样分类</span></h3>
 <div class="table-wrap"><table><caption>易用性子特性与可观察任务</caption><thead><tr><th scope="col">子特性</th><th scope="col">要观察什么</th></tr></thead><tbody>
 <tr><th scope="row">可辨识性</th><td>用户从入口、标签和说明能判断它是否适合预约就诊。</td></tr>
 <tr><th scope="row">易学性</th><td>第一次使用的人能否在给定时间内看懂帮助并完成预约。</td></tr>
@@ -1083,7 +1086,7 @@ print("结束")</code></pre>
 <tr><th scope="row">易用性的依从性</th><td>按实际适用的易用性或无障碍规范检查。</td></tr>
 </tbody></table></div>
 <p>典型评价过程是选定目标用户、任务和设备环境，先定义成功标准，再观察成功率、耗时、卡点与满意度。首次使用的学习耗时偏长可归易学性，功能看得懂但经常按错取消入口则先检查差错防御和操作设计。<strong>易访问性</strong>问不同能力的用户能否使用，<strong>可用性</strong>在下节问服务需要时是否在线并可操作。</p>
-<h3 id="l9-reliability">可靠性 · 从故障出现到服务恢复</h3>
+<h3 id="l9-reliability" class="section-heading"><span class="section-number" data-highlight-exclude>9.2 </span><span>可靠性 · 从故障出现到服务恢复</span></h3>
 <p>可靠性指在<strong>指定条件、指定时间</strong>内执行指定功能的程度。先给出观察窗口和工作负荷，再讨论“多容易失效、能抵御多少故障、出问题后怎样恢复”。</p>
 <figure class="slide-image" id="slide-reliability">
   <div class="slide-images"><div class="slide-tile">
@@ -1100,7 +1103,7 @@ print("结束")</code></pre>
 <tr><th scope="row">可用性</th><td>统计观察窗口内预约服务可被实际访问并完成规定业务的时间比例。</td></tr>
 <tr><th scope="row">可靠性的依从性</th><td>检查可靠性相关规范中适用的备份验证、恢复时间或演练规定。</td></tr>
 </tbody></table></div>
-<h3 id="l9-security">信息安全性 · 把身份、权限与证据串起来</h3>
+<h3 id="l9-security" class="section-heading"><span class="section-number" data-highlight-exclude>9.3 </span><span>信息安全性 · 把身份、权限与证据串起来</span></h3>
 <div class="table-wrap"><table><caption>信息安全性子特性与检验对象</caption><thead><tr><th scope="col">子特性</th><th scope="col">检验对象</th></tr></thead><tbody>
 <tr><th scope="row">保密性</th><td>已登录的甲只能读自己的预约。检查乙的数据是否在页面、导出和日志中受到授权约束。</td></tr>
 <tr><th scope="row">完整性</th><td>未经授权的用户无法改写预约状态，保存的记录与经过批准的业务更新一致。</td></tr>
@@ -1111,10 +1114,10 @@ print("结束")</code></pre>
 </tbody></table></div>
 <p>身份确认回答“是谁”，访问控制回答“可以读或改什么”，可核查性回答“做过什么”，抗抵赖性进一步问证据能否支持争议中的举证。单条普通日志通常只能作为一部分证据。</p>
 <p class="callout"><strong>课件里的桌面 OS 案例。</strong>易用性可从安装、窗口与辅助操作等实际任务取指标。系统睡眠循环可验证多次睡眠和唤醒后是否出现死机或黑屏，并核对最终系统仍正常运行。记录平台、循环次数和失败时点，避免把一次唤醒成功外推成可靠性结论。<a href="materials/sttp-slides-9.pdf#page=56">易用性指标，PDF 第 56 页起</a> · <a href="materials/sttp-slides-9.pdf#page=108">睡眠脚本，第 108 页</a></p>
-<h3 id="l9-example">例题 · 一次故障观测能支持哪些判断</h3>
+<h3 id="l9-example" class="section-heading"><span class="section-number" data-highlight-exclude>9.4 </span><span>例题 · 一次故障观测能支持哪些判断</span></h3>
 <p>示例设定 10 小时连续观测，共 600 分钟。早些时候一个副节点退出，主服务正常接受预约。后来服务整体中断两次，分别 5 分钟和 15 分钟。第二次恢复后对账发现一条已确认的预约缺失。</p>
 <ol><li>副节点故障时业务仍按要求运行，这次观测支持对该故障模式的容错判断。</li><li>若窗口内没有其它停机，可用时间为 580 分钟，观测可用性为 580 ÷ 600 ≈ <strong>96.67%</strong>。只看到登录页能打开时，还要用业务探针确认核心功能是否可用。</li><li>平均宕机时间是 (5 + 15) ÷ 2 = <strong>10 分钟</strong>。服务重新响应体现恢复速度。已确认预约丢失意味着数据恢复这一项还需按要求判定；例如要求已确认预约零丢失，则此项失败。</li><li>评价正常条件下的成熟性要单独看正常负载和失效记录。主动设置故障的试验应注明，避免把两类结果混算。</li></ol>
-<details><summary>概念自测 · 已知服务恢复很快，能直接得出可用性高吗？</summary><p>还要知道故障发生频率和观察窗口。恢复每次很快但每天频繁故障，可用时间比例仍可能偏低。回答时同时写下停机次数、累计停机和总观察时间。</p></details>
+<h3 id="l9-check" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>9.5 </span><span>自测</span></h3><details><summary>概念自测 · 已知服务恢复很快，能直接得出可用性高吗？</summary><p>还要知道故障发生频率和观察窗口。恢复每次很快但每天频繁故障，可用时间比例仍可能偏低。回答时同时写下停机次数、累计停机和总观察时间。</p></details>
 <details><summary>应用自测 · 系统拒绝普通用户修改他人预约，管理员操作却无法追溯。分别写出评价项。</summary><p>前半是完整性相关的授权控制通过迹象，可以核对拒绝响应和状态确实未变。后半属于可核查性问题，应检查审计记录能否把测试操作关联到唯一管理员和目标预约。题目没有给出证明责任所需的签名凭证，无需把普通操作日志直接等同于抗抵赖。</p></details>
 <p class="source-links">对应课件 <a href="materials/sttp-slides-9.pdf#page=16">第 9 讲 PDF 第 16–39 页 · 易用性</a> · <a href="materials/sttp-slides-9.pdf#page=77">第 77–92 页 · 可靠性</a> · <a href="materials/sttp-slides-9.pdf#page=130">第 130–148 页 · 信息安全性</a></p>
   <nav class="chapter-end" aria-label="第 9 讲阅读导航">
@@ -1128,7 +1131,7 @@ print("结束")</code></pre>
   </header>
 
   <p class="intro">前两讲主要观察产品运行时的表现。这一讲跟着软件走两步：先看维护人员如何定位并修改它，再看产品换了运行环境或发布地区会怎样。</p>
-<h3 id="l10-maintainability">维护性 · 定位、修改、验证</h3>
+<h3 id="l10-maintainability" class="section-heading"><span class="section-number" data-highlight-exclude>10.1 </span><span>维护性 · 定位、修改、验证</span></h3>
 <p>维护性衡量预期的维护人员有效且高效地修改产品的程度。改正性维护修缺陷，适应性维护应对环境变化，完善性维护改进已有能力，预防性维护提前降低未来维护风险。评价时给出同一项变更任务、相同起始版本和证据要求，再观察不同维护活动。</p>
 <div class="table-wrap"><table><caption>维护性子特性</caption><thead><tr><th scope="col">子特性</th><th scope="col">预约服务要问的问题</th></tr></thead><tbody>
 <tr><th scope="row">模块化</th><td>修改预约提醒模块时，业务规则和存储模块是否可以保持稳定？组件边界能否查清？</td></tr>
@@ -1139,11 +1142,11 @@ print("结束")</code></pre>
 <tr><th scope="row">维护性的依从性</th><td>构建、组件版本记录和变更产物是否满足适用维护规范？</td></tr>
 </tbody></table></div>
 <figure class="process-figure"><ol class="flow"><li><strong>从证据定位</strong><br>易分析性</li><li><strong>控制修改范围</strong><br>模块化支持易修改性</li><li><strong>准备数据并回归</strong><br>易测试性支持验证</li></ol><figcaption>一次成功修改能给多个子特性提供证据。作答时分别写明每个现象对应的能力。</figcaption></figure>
-<h3 id="l10-portability">可移植性 · 适配、安装与替换</h3>
+<h3 id="l10-portability" class="section-heading"><span class="section-number" data-highlight-exclude>10.2 </span><span>可移植性 · 适配、安装与替换</span></h3>
 <p><strong>适应性</strong>看软件能否适应产品声明支持的软硬件及运行环境。列出平台版本、架构、依赖和数据格式矩阵，在各选定环境运行代表性业务。<strong>易安装性</strong>看安装或卸载的有效性和效率，按产品说明检查初次安装、卸载和重新安装。<strong>易替换性</strong>看产品能否在相同环境替代指定的同用途产品，应验证安装迁移、数据配置继承、关键业务与接口连续性。<strong>可移植性的依从性</strong>检查与移植有关的规范要求，例如课件所讨论的 POSIX 接口，可选取明确版本与适用接口，依条款调用并校验返回值、错误语义等。</p>
 <p>把应用从 Windows 部署到 Linux 并检查工作是否正常，是适应性问题。让同一台主机的新旧程序同时运行并观察干扰，是共存性问题。让两端读写同一交换协议，是互操作性问题。升级并下线旧产品后仍能使用旧数据和接口，更贴近易替换性。</p>
 <p class="callout"><strong>课件里的桌面 Linux 案例。</strong>用 LTP 的 POSIX 符合性用例检查指定系统接口。以文件读写接口为例，先写清环境、本条标准要求与前提，再验证读回的数据及约定的错误返回。未执行、受环境限制和执行失败需要分别记录。另用隔离的测试磁盘或虚拟机覆盖产品声明的安装模式和目标环境。<a href="materials/sttp-slides-10.pdf#page=105">POSIX 要求，PDF 第 105 页起</a> · <a href="materials/sttp-slides-10.pdf#page=112">安装与可移植性，第 112 页起</a></p>
-<h3 id="l10-localization">国际化、本地化与本地化测试</h3>
+<h3 id="l10-localization" class="section-heading"><span class="section-number" data-highlight-exclude>10.3 </span><span>国际化、本地化与本地化测试</span></h3>
 <p><strong>国际化（I18N）</strong>为产品设计可适配多个语言和地区的机制，如把文本资源与程序逻辑分离，使用可按区域设置解析或格式化时间的接口。<strong>本地化（L10N）</strong>针对指定市场交付一套适当的语言、格式与交互。Locale（本地环境设置）常包含语言、地区、日期、数字、货币和排序规则。测试还需检查输入法、文字布局、长文本截断、文档一致性及目标市场的实际习惯。</p>
 <figure class="slide-image" id="slide-localization">
   <div class="slide-images"><div class="slide-tile">
@@ -1152,13 +1155,13 @@ print("结束")</code></pre>
 </div></div>
   <figcaption>课件中的区域设置界面可以预览日期和时间格式。做本地化测试时，再核对应用显示、输入解析和导出结果是否遵循目标地区的设置。 <a href="materials/sttp-slides-10.pdf#page=140">课件原图 · 第 10 讲 PDF 第 140 页</a></figcaption>
 </figure>
-<h3 id="l10-example">例题 · 预约客户端升级并发布双地区版本</h3>
+<h3 id="l10-example" class="section-heading"><span class="section-number" data-highlight-exclude>10.4 </span><span>例题 · 预约客户端升级并发布双地区版本</span></h3>
 <div class="table-wrap"><table><caption>把混在一个项目里的需求拆开测试</caption><thead><tr><th scope="col">任务</th><th scope="col">输入与操作</th><th scope="col">判定方法</th></tr></thead><tbody>
 <tr><th scope="row">修改提醒</th><td>把提前 30 分钟改为 15 分钟。以可控时钟测试预约前 16、15、14 分钟，再跑已有回归。</td><td>到 15 分钟按规则发出提醒，前一刻不发，重复检查不应超出需求规定次数。记录受影响模块和验证用时。</td></tr>
 <tr><th scope="row">替换旧版</th><td>先建三条不同状态的预约，导出迁移前清单，按说明升级并核对状态、时区和业务结果。</td><td>三条记录均保留，现有账号及关键流程可以按契约继续使用。保存版本、安装日志和对账结果。</td></tr>
 <tr><th scope="row">本地化</th><td>对同一自然日 2030-04-05，分别设置 zh-CN 和 en-US，执行输入、显示、导出和重导入。</td><td>按已确认的产品格式预期，例如一个显示 2030年4月5日，另一个显示 4/5/2030。两处应解析为同一自然日，另查异常提示和窄屏截断。</td></tr>
 </tbody></table></div>
-<details><summary>概念自测 · 找到了应改的模块，修改后却很难自动验证，分别说明什么？</summary><p>容易定位支持易分析性。难以控制输入或观测结果反映易测试性不足。要讨论易修改性，还需查看改动成本、范围及新的缺陷和回归结果。</p></details>
+<h3 id="l10-check" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>10.5 </span><span>自测</span></h3><details><summary>概念自测 · 找到了应改的模块，修改后却很难自动验证，分别说明什么？</summary><p>容易定位支持易分析性。难以控制输入或观测结果反映易测试性不足。要讨论易修改性，还需查看改动成本、范围及新的缺陷和回归结果。</p></details>
 <details><summary>应用自测 · 新版装得上，但旧版预约全部丢失，先判哪一项？</summary><p>若任务是替换指定旧版，且要求保留旧预约，则易替换性测试失败。把安装完成与数据迁移分成两个断言，保存迁移前后记录，避免把安装成功写成替换成功。</p></details>
 <p class="source-links">对应课件 <a href="materials/sttp-slides-10.pdf#page=17">第 10 讲 PDF 第 17–32 页 · 维护性</a> · <a href="materials/sttp-slides-10.pdf#page=75">第 75–89 页 · 可移植性</a> · <a href="materials/sttp-slides-10.pdf#page=99">第 99 页起 · POSIX 案例</a> · <a href="materials/sttp-slides-10.pdf#page=155">第 155–167 页 · 本地化机制和思考题</a></p>
   <nav class="chapter-end" aria-label="第 10 讲阅读导航">
@@ -1172,7 +1175,7 @@ print("结束")</code></pre>
   </header>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l11-intelligence">智能化相关思考题</a>（08:42–09:01）</p>
   <p class="intro">这一讲有两条线。一条研究怎样用规则、搜索和 AI 帮测试团队工作，另一条研究怎样评价包含机器学习或其他 AI 组件的软件。</p>
-<h3 id="l11-intelligence">从智能化角度理解软件测试</h3>
+<h3 id="l11-intelligence" class="section-heading"><span class="section-number" data-highlight-exclude>11.1 </span><span>从智能化角度理解软件测试</span></h3>
 <p>手工测试由人实施操作和判断。自动化可以按脚本、模型或规则重复执行明确工作。智能化技术还能帮助生成候选用例、挑选优先级、识别结果模式和汇总证据。它们在一个项目中可以组合使用。每一阶段都应知道输入、输出和谁负责确认结果。</p>
 <figure class="slide-image" id="slide-testing-automation">
   <div class="slide-images"><div class="slide-tile">
@@ -1188,7 +1191,7 @@ print("结束")</code></pre>
 <tr><th scope="row">测试总结</th><td>归并相似缺陷，按模块汇总趋势。</td><td>检查每条结论是否能追溯到证据，评审风险和遗漏。</td></tr>
 </tbody></table></div>
 <p>课件思考题问哪些环节不宜完全交给 AI。可以从<strong>缺少可靠依据</strong>与<strong>需要人的判断</strong>解释。例如预期结果遇到规格冲突时需要确认依据，需求缺失时需要向利益相关者澄清，用户体验要结合真实用户的能力与场景。</p>
-<h3 id="l11-ai-testing">测试人工智能软件的五个问题</h3>
+<h3 id="l11-ai-testing" class="section-heading"><span class="section-number" data-highlight-exclude>11.2 </span><span>测试人工智能软件的五个问题</span></h3>
 <p>机器学习系统（MLS）的结果还受训练数据、模型参数、应用输入和运行环境影响。课件用以下五个问题说明传统方法需要怎样扩展。</p>
 <ol><li><strong>什么算缺陷和失效？</strong> 失效可以是系统在规定场景作出错误判断。候选根因包括数据偏差、预处理错误、模型泛化不足、阈值与需求不符或集成错误。定位时保留样本、版本和证据。</li>
 <li><strong>怎样获得测试输入？</strong> 从目标场景选择独立样本，按天气、设备、用户群、时间等分层。包含难例和边界条件，记录数据来源并检查测试集与训练集是否泄漏。</li>
@@ -1197,7 +1200,7 @@ print("结束")</code></pre>
 <li><strong>在哪一级测试？</strong> 传统的单元、集成、系统、验收等仍适用，还要检验输入和模型。输入级看训练与运行数据，模型级可按权限观察黑盒输出、内部机制或训练测试数据，再在系统级验证回退、延迟和业务后果。</li></ol>
 <figure class="process-figure"><ol class="flow"><li><strong>数据</strong><br>标签、代表性、泄漏</li><li><strong>模型</strong><br>分场景性能、稳健性</li><li><strong>集成系统</strong><br>延迟、低置信回退、业务后果</li></ol><figcaption>同一模型表现可以因数据处理或系统接入而改变，因此要保留各级证据。</figcaption></figure>
 <p>课件还用关闭的问题单研究机器学习相关缺陷，区分用户误用、证据不足和确认的缺陷。在它采用的样本中，许多机器学习组件的问题可追到训练阶段，修复也常涉及多次提交和多人协作。测试记录可保存数据版本、模型配置、随机种子、预处理和环境，方便重现并分析是训练、推理还是集成环节有偏差。评估质量时可先借用第 8–10 讲的维度，再补充分组表现、样本覆盖或稳健性。<a href="materials/sttp-slides-11.pdf#page=101">课件 PDF 第 101–112 页</a></p>
-<h3 id="l11-example">例题 · 怎样测试园区巡检无人机的识别与告警</h3>
+<h3 id="l11-example" class="section-heading"><span class="section-number" data-highlight-exclude>11.3 </span><span>例题 · 怎样测试园区巡检无人机的识别与告警</span></h3>
 <p>练习场景：无人机巡检软件识别路线内的障碍，并在不能可靠识别时发出提示，把控制交给已定义的安全处理流程。测试在仿真或受控条件下设计。下面的阈值为本题假设，真实项目应由需求、风险分析和验证方案确认。</p>
 <div class="table-wrap"><table><caption>从风险到可验证的观测</caption><thead><tr><th scope="col">风险与相关特性</th><th scope="col">测试对象与方法</th><th scope="col">判定</th></tr></thead><tbody>
 <tr><th scope="row">逆光漏报 · 功能正确性与可靠性</th><td>从独立样本中保留白天、逆光、低照度、遮挡分组。按人工复核标签逐组统计漏报。</td><td>关键分组分别达标。若示例要求每组漏报率 ≤ 2%，一组 50 个有障碍样本漏报 3 个，即 6%，这一组失败。</td></tr>
@@ -1205,7 +1208,7 @@ print("结束")</code></pre>
 <tr><th scope="row">识别处理过慢 · 性能效率</th><td>在目标硬件和规定输入速率下，从采集到告警打点计时。</td><td>按约定统计端到端延迟，例如检查 P95 是否 ≤ 200 ms，同时报告超时率和分组差异。</td></tr>
 </tbody></table></div>
 <p>设计一条蜕变用例：对已确认标签且光线充足的画面，做经业务验证、仍保留障碍物可辨识性的轻微亮度变化。在规定变换范围内，预期障碍类别保持一致。先验证变换前提，再分析输出差异。暗到遮住障碍的画面超出该关系的适用条件。</p>
-<h3 id="l11-earlier">用前几讲的思考题串起来</h3>
+<h3 id="l11-earlier" class="section-heading"><span class="section-number" data-highlight-exclude>11.4 </span><span>用前几讲的思考题串起来</span></h3>
 <p>录音提到前面布置的思考题已经涉及智能化。沿用上面的巡检场景，可以这样把每一讲的方法接起来。</p>
 <div class="table-wrap"><table><caption>以前的题问了什么，巡检例子里怎样答</caption><thead><tr><th scope="col">课后思考题</th><th scope="col">可以怎样作答</th></tr></thead><tbody>
 <tr><th scope="row"><a href="materials/sttp-slides-3.pdf#page=126">第 3 讲 PDF 第 126 页 · 控制流覆盖</a></th><td>覆盖输入检查、置信度阈值分支和告警回退代码。识别模型是否正确泛化，另需低光、遮挡等独立样本和分组指标。</td></tr>
@@ -1213,7 +1216,7 @@ print("结束")</code></pre>
 <tr><th scope="row"><a href="materials/sttp-slides-6.pdf#page=124">第 6 讲 PDF 第 124 页 · 静态测试</a></th><td>不运行被测系统，先审查数据字典、标注规则、模型配置和接口契约。如查所有数据来源的“障碍物”标注是否按同一口径。</td></tr>
 <tr><th scope="row"><a href="materials/sttp-slides-8.pdf#page=209">第 8 讲 PDF 第 209 页</a>、<a href="materials/sttp-slides-9.pdf#page=171">第 9 讲 PDF 第 171 页</a>、<a href="materials/sttp-slides-10.pdf#page=199">第 10 讲 PDF 第 199 页 · 智能体的质量</a></th><td>按相应子特性选证据，例如行动是否适合巡检目标、从识别到告警的延迟、能否对接不同摄像头、低照度下是否保持可靠、人工能否理解并接管、换硬件后结果差异有没有记录。可信性还可问告警是否有可追溯证据，能不能回到样本、模型版本和决策记录。</td></tr>
 </tbody></table></div>
-<details><summary>概念自测 · 两个识别模型对同一图像判断不同，能直接确定哪一个错了吗？</summary><p>差分只能提示存在分歧。应结合可信标注、场景需求、输入预处理记录和复核结论来定位。两个实现输出一致也要考虑共同错误。</p></details>
+<h3 id="l11-check" data-highlight-exclude class="section-heading"><span class="section-number" data-highlight-exclude>11.5 </span><span>自测</span></h3><details><summary>概念自测 · 两个识别模型对同一图像判断不同，能直接确定哪一个错了吗？</summary><p>差分只能提示存在分歧。应结合可信标注、场景需求、输入预处理记录和复核结论来定位。两个实现输出一致也要考虑共同错误。</p></details>
 <details><summary>应用自测 · 课件问当前最紧迫的 AI 测试挑战，你如何给出完整答案？</summary><p>先选场景和最严重后果，例如低照度漏报影响巡检安全。再把紧迫问题具体化为“缺少代表性的独立测试数据，且关键输入只有部分可取得可靠预期”。给出分层取样、独立标注、回退检查和分组漏报门槛。最后说明哪些场景仍缺证据。列术语时也要写明它们和风险的对应关系。</p></details>
 <p class="source-links">对应课件 <a href="materials/sttp-slides-11.pdf#page=17">第 11 讲 PDF 第 17–66 页 · 测试智能化</a> · <a href="materials/sttp-slides-11.pdf#page=74">第 74–94 页 · 五类差异</a> · <a href="materials/sttp-slides-11.pdf#page=95">第 95 页起 · 缺陷特征与质量评估</a> · <a href="materials/sttp-slides-11.pdf#page=115">第 115 页 · 课后思考题</a></p>
   <nav class="chapter-end" aria-label="第 11 讲阅读导航">
