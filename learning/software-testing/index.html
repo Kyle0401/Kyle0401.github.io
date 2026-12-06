@@ -917,8 +917,8 @@ print("结束")</code></pre>
 <p><strong>测试按什么顺序实施？</strong> 初测先跑主要功能和关键路径，确认当前构建和测试环境可用，可看作冒烟测试。细测按计划逐项检查功能和非功能要求。修复后，先重跑原来失败的用例，确认问题已经修好。再重跑可能受这次改动影响的用例，检查原有功能是否还能正常使用。</p>
 <p><a href="materials/sttp-slides-1.pdf#page=121">测试预言，第 1 讲课件 PDF 第 121 页</a> · <a href="materials/sttp-slides-4.pdf#page=30">测试实施，第 4 讲课件 PDF 第 30–31 页</a> · <a href="materials/sttp-slides-4.pdf#page=115">断言，第 4 讲课件 PDF 第 115–120 页</a></p>
 <h3 id="l4-unit" class="section-heading"><span class="section-number" data-highlight-exclude>4.3 </span><span>单元测试、驱动、桩和插桩</span></h3>
-<p><strong>单元测试</strong>检验可独立测试的较小部件，如函数、类或模块。常从接口参数、局部数据结构、边界、独立路径和错误处理入手。以处理订单的模块为例，<strong>驱动</strong>代替上游调用者，主动给该模块送入订单并收集结果。<strong>桩</strong>代替模块所依赖的下游对象，例如模拟库存服务分别返回有货、缺货、超时。</p>
-<p><strong>程序插桩</strong>是在程序的适当位置放入探针，记录基本块、分支或变量等运行证据。下游替身用来控制依赖行为，覆盖探针用来观察执行。探针也可能改变时序和性能，分析性能数据时需考虑开销。GTest 的断言负责判断结果，测试夹具的准备与清理负责重复建立环境，参数化可用同一逻辑跑多组输入，GCOV/LCOV 可以报告覆盖。 <a href="materials/sttp-slides-4.pdf#page=39">课件 PDF 第 39–48 页</a> · <a href="materials/sttp-slides-4.pdf#page=53">第 53–64 页</a> · <a href="materials/sttp-slides-4.pdf#page=114">第 114–131 页</a></p>
+<p><strong>单元测试</strong>检验可独立测试的较小部件，如函数、类或模块。常从接口参数、局部数据结构、边界、独立路径和错误处理入手。以处理订单的模块为例，<strong>驱动</strong>代替上游调用者，主动给该模块送入订单并收集结果。订单模块需要调用库存服务，库存服务就是它的下游依赖。测试时用<strong>桩</strong>代替库存服务，按用例返回「有货」或「缺货」，也可以模拟超时。用来代替真实依赖的对象统称为<strong>测试替身</strong>，桩是其中一种。</p>
+<p><strong>程序插桩</strong>是在程序的适当位置放入探针，记录基本块、分支或变量等运行证据。例如，让桩返回「缺货」，在订单模块的缺货分支放一个计数器，程序走到这里就加一。这个计数器就是用来统计覆盖率的<strong>覆盖探针</strong>，它记录订单模块实际有没有走到缺货分支。探针也可能改变时序和性能，分析性能数据时需考虑开销。GTest 的断言负责判断结果，测试夹具的准备与清理负责重复建立环境，参数化可用同一逻辑跑多组输入，GCOV/LCOV 可以报告覆盖。 <a href="materials/sttp-slides-4.pdf#page=39">课件 PDF 第 39–48 页</a> · <a href="materials/sttp-slides-4.pdf#page=53">第 53–64 页</a> · <a href="materials/sttp-slides-4.pdf#page=114">第 114–131 页</a></p>
 <h3 id="l4-integration" class="section-heading"><span class="section-number" data-highlight-exclude>4.4 </span><span>集成测试怎样发现接口问题</span></h3>
 <p>已经单测通过的模块组装以后，仍可能因格式、单位、时序、协议、外部资源或错误码解释不一致而失效。以概要设计、接口定义和工作流为依据，重点检查接口、关联数据和协作流程。集成测试宜按批次组合、记录变更，失败时就可以先检查本批新增边界。</p>
 <div class="table-wrap"><table>
