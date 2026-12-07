@@ -1251,7 +1251,7 @@ print("结束")</code></pre>
 <h3 id="l9-security" class="section-heading"><span class="section-number" data-highlight-exclude>9.3 </span><span>信息安全性 · 把身份、权限与证据串起来</span></h3>
 <div class="table-wrap"><table><caption>信息安全性子特性与检验对象</caption><thead><tr><th scope="col">子特性</th><th scope="col">检验对象</th></tr></thead><tbody>
 <tr><th scope="row">保密性</th><td>已登录的甲只能读自己的预约。检查乙的数据是否在页面、导出和日志中受到授权约束。</td></tr>
-<tr><th scope="row">完整性</th><td>未经授权的用户无法改写预约状态，保存的记录与经过批准的业务更新一致。</td></tr>
+<tr><th scope="row">完整性</th><td>这里的「完整」指数据内容保持完好。比如一条有效的预约被人擅自改成「已取消」，姓名、时间、地点虽然都还在，状态已经错了，完整性就被破坏了。测试时，未经授权的取消应被拒绝，预约状态应保持原样。预约人按规则取消时，状态应正确更新为「已取消」。</td></tr>
 <tr><th scope="row">真实性</th><td>校验登录主体和服务端所主张的身份，确认凭据或证书与主体相符。</td></tr>
 <tr><th scope="row">可核查性</th><td>核查审计记录能否唯一追溯某次取消操作的主体、时间、对象和结果。</td></tr>
 <tr><th scope="row">抗抵赖性</th><td>涉及确认责任时，检查带可信时间和签名的凭证是否能证明行为发生且证据受保护。</td></tr>
