@@ -1037,7 +1037,9 @@ print("结束")</code></pre>
   <p class="teacher-note"><strong>录音提到</strong>　<a href="#l6-strtrimright">C 代码审查作业</a>（05:21–05:51）</p>
   <h3 id="l6-static" class="section-heading"><span class="section-number" data-highlight-exclude>6.1 </span><span>静态测试与工作产品评审</span></h3>
 <p><strong>静态测试</strong>通过评审或工具分析需求、设计、代码及其他工作产品，在不执行被测软件的情况下识别其中的问题。需求里两条规则互相冲突、代码分支条件写反、数据未初始化等，都可以先找出证据。<strong>动态测试</strong>运行软件、给输入并观察输出或运行状态，例如在系统负载下测响应时间。两者可以接力，静态发现拿来补动态边界用例，动态失败再到代码中追因。</p>
-<p>工作产品评审可由作者做桌面检查，也可组织走查、技术评审或更正式的审查。走查中作者往往带着参与者顺流程查问题，正式审查更强调角色、规则、记录和跟进。审查先列清单，记录发现、位置、触发前提和影响，经修改后复核。静态工具能报告潜在线索，仍要审查其路径和调用条件。有告警时要确认真缺陷或误报，无告警时也要用接口契约核对行为。</p>
+<p><strong>工作产品评审</strong>是静态测试的一种。这里的「工作产品」包括需求文档、设计文档和源代码。评审时，可以通过阅读、讨论或手工推演来找问题。</p>
+<p><strong>桌面检查（Desk Checking）</strong>通常是作者自己检查代码或文档。比如需求是「满 100 元减 10 元」，代码写成了 <code>amount &gt; 100</code>。作者把 100 元代进去手算，发现代码会收 100 元，按需求应该收 90 元。做<strong>走查（Walkthrough）</strong>时，通常由作者带着同事一起顺着这样的场景推演，大家边看边提问、找问题。</p>
+<p>团队也可以组织技术评审或更正式的审查。正式审查更强调角色、规则、记录和跟进。审查先列清单，记录发现、位置、触发前提和影响，经修改后复核。静态工具能报告潜在线索，仍要审查其路径和调用条件。有告警时要确认真缺陷或误报，无告警时也要用接口契约核对行为。</p>
 <div class="callout"><p><strong>C 题审查顺序。</strong>先读注释和参数约定，再走空指针、空数据、常规输入的控制流。数清数组和字符串下标，追踪变量类型、资源分配、失败分支和返回所有权。答题时每项写成“位置 → 触发输入 → 实际后果 → 修法”，区分直接可达的问题与前面修复后才到达的问题。</p></div>
 <p><a href="materials/sttp-slides-6.pdf#page=24">课件 PDF 第 24–45 页</a> · <a href="materials/sttp-slides-6.pdf#page=92">通用检查清单，第 92–104 页</a> · <a href="materials/sttp-slides-6.pdf#page=107">整数求和、写日志案例，第 107–113 页</a></p>
 <h3 id="l6-strtrimright" class="section-heading"><span class="section-number" data-highlight-exclude>6.2 </span><span>课后必做题｜审查 StrTrimRight</span></h3>
