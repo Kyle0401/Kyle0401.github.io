@@ -183,6 +183,166 @@ th p, td p { margin: 0; }
   figure, tr { break-inside: avoid; }
   .chapter { break-before: page; }
 }
+
+::highlight(study-highlights) {
+  background-color: #ffdf72;
+  color: #302513;
+}
+
+.highlight-toolbar[hidden], .highlight-toolbar [hidden], .highlight-selection-popup[hidden], #highlight-dialog [hidden] {
+  display: none !important;
+}
+
+.highlight-toolbar {
+  position: fixed;
+  right: max(.85rem, env(safe-area-inset-right));
+  bottom: max(.7rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  justify-items: end;
+  max-width: calc(100vw - 1.7rem);
+  gap: .3rem;
+  color: var(--ink);
+}
+
+.highlight-actions, .highlight-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .4rem;
+}
+
+.highlight-toolbar button, .highlight-selection-popup, #highlight-dialog button {
+  border: 1px solid #a6cbbc;
+  border-radius: .55rem;
+  background: #f1f9f4;
+  color: var(--accent);
+  cursor: pointer;
+  padding: .38rem .7rem;
+  font-size: .88rem;
+  font-weight: 690;
+  line-height: 1.4;
+  min-height: 2.75rem;
+}
+
+.highlight-toolbar button { box-shadow: 0 3px 12px #123d3426; }
+.highlight-toolbar button:hover, #highlight-dialog button:hover { background: #dbeee3; }
+.highlight-toolbar button:disabled, #highlight-dialog button:disabled { opacity: .65; cursor: wait; }
+
+#highlight-add {
+  border-color: #b78b2f;
+  background: #ffe797;
+  color: #3b2c09;
+}
+
+#highlight-add:hover { background: #ffdc73; }
+
+button.highlight-selection-popup {
+  position: fixed;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  max-width: calc(100vw - 1rem);
+  border-color: #a57920;
+  background: #ffebaa;
+  color: #3b2c09;
+  box-shadow: 0 4px 14px #30251338;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+button.highlight-selection-popup:hover { background: #ffdf72; }
+
+.highlight-shortcut {
+  padding-inline-start: .4rem;
+  border-inline-start: 1px solid #ad873e;
+  color: #614a1c;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+@media (hover: none) {
+  .highlight-shortcut { display: none; }
+}
+
+.highlight-notice {
+  padding: .35rem .65rem;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
+  color: var(--accent);
+  font-size: .85rem;
+  line-height: 1.45;
+  box-shadow: 0 2px 8px #123d3420;
+}
+
+.highlight-notice:empty, #highlight-status:empty { display: none; }
+
+#highlight-dialog {
+  width: min(38rem, calc(100vw - 1.5rem));
+  max-height: min(43rem, 88dvh);
+  border: 1px solid var(--line);
+  padding: 0;
+  border-radius: .85rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#highlight-dialog::backdrop { background: rgb(11 30 24 / .64); }
+
+.highlight-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  position: sticky;
+  top: 0;
+  padding: .75rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  background: #edf6f1;
+}
+
+.highlight-panel-head h2 { font-size: 1.26rem; margin: 0; }
+.highlight-panel-body { padding: .4rem 1.15rem 1.25rem; font-size: .94rem; }
+.highlight-panel-body p { margin: .45rem 0 .65rem; }
+#highlight-status { color: #7c341e; }
+.highlight-account-actions { justify-content: flex-start; }
+
+.highlight-group h3 { margin: 1.1rem 0 .4rem; font-size: 1rem; }
+.highlight-group ul { margin: 0; list-style: none; padding: 0; }
+
+.highlight-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .5rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  padding: .45rem;
+  background: #f8fbf9;
+}
+
+#highlight-dialog .highlight-excerpt {
+  text-align: start;
+  font-weight: 550;
+  border-color: transparent;
+  background: none;
+  overflow-wrap: anywhere;
+}
+
+#highlight-dialog button.highlight-excerpt { text-decoration: underline; text-underline-offset: .17em; }
+.highlight-excerpt span { display: block; color: var(--muted); font-size: .84rem; }
+html:has(#highlight-dialog[open]) { overflow: hidden; }
+
+@media (max-width: 36rem) {
+  body:has(.highlight-toolbar:not([hidden])) { padding-bottom: 3.75rem; }
+}
+
+@media print {
+  .highlight-toolbar, .highlight-selection-popup, #highlight-dialog { display: none !important; }
+}
 </style></head>
 <body><a class="skip" href="#main">跳到正文</a><div class="frame">
 <aside class="side"><nav aria-label="讲义目录"><a class="nav-title" href="#top">期末学习讲义</a>
@@ -1083,7 +1243,36 @@ for n in 100, 200, …, 1000
 <li>来源标有「课程参考答案」的内容按配套作业资料的解法与步骤保留，旁边的讲解补上阅读需要的推导或指出原件中的笔误。第 8 至 10 章的解答按课件推导。</li>
 <li>往年材料含 2022 年试题 Word 文件、2021 与 2022 年学生整理解答、2023 和 2024 年考题回忆。往年标记用于找相同考法，考试范围仍以 2026 大纲为准。</li>
 </ul><p><a href="#top">返回讲义开头</a></p></section>
-</main></div><dialog id="figure-dialog" aria-labelledby="figure-label"><form method="dialog"><p id="figure-label">原图</p><button type="submit">关闭</button></form><div class="zoom-scroll"><img id="zoomed-image" alt=""></div></dialog><script>const sidebar = document.querySelector('.side nav');
+</main></div><dialog id="figure-dialog" aria-labelledby="figure-label"><form method="dialog"><p id="figure-label">原图</p><button type="submit">关闭</button></form><div class="zoom-scroll"><img id="zoomed-image" alt=""></div></dialog>
+<div class="highlight-toolbar" id="highlight-toolbar" hidden>
+  <p class="highlight-notice" id="highlight-notice" role="status" aria-live="polite"></p>
+  <div class="highlight-actions">
+    <button type="button" id="highlight-retry" hidden>重试</button>
+    <button type="button" id="highlight-add" aria-keyshortcuts="Alt+Shift+H" title="快捷键 Alt + Shift + H" hidden>高亮选中文字</button>
+    <button type="button" id="highlight-open" aria-haspopup="dialog">我的高亮</button>
+  </div>
+</div>
+<button type="button" id="highlight-selection-popup" class="highlight-selection-popup"
+  aria-label="高亮选中文字" aria-keyshortcuts="Alt+Shift+H" hidden>
+  高亮 <kbd class="highlight-shortcut" aria-hidden="true">Alt + Shift + H</kbd>
+</button>
+<dialog id="highlight-dialog" aria-labelledby="highlight-title">
+  <header class="highlight-panel-head">
+    <h2 id="highlight-title">我的高亮</h2>
+    <button type="button" id="highlight-close" autofocus>关闭</button>
+  </header>
+  <div class="highlight-panel-body">
+    <p id="highlight-caption"></p>
+    <p id="highlight-status" role="status" aria-live="polite"></p>
+    <div class="highlight-account-actions">
+      <button type="button" id="highlight-login" hidden>用 GitHub 登录</button>
+      <button type="button" id="highlight-logout" hidden>退出登录</button>
+      <button type="button" id="highlight-panel-retry" hidden>重试</button>
+    </div>
+    <div id="highlight-list"></div>
+  </div>
+</dialog>
+<script>const sidebar = document.querySelector('.side nav');
 const desktop = window.matchMedia('(min-width: 751px)');
 const groups = Array.from(sidebar.querySelectorAll('.toc-group'), element => ({
   element,
@@ -1209,4 +1398,744 @@ window.addEventListener('afterprint', () => {
   for (const item of openedForPrinting) item.open = false;
   openedForPrinting = [];
 });
+</script><script>if (location.origin === 'https://kyle0401.github.io' &&
+    ['/learning/algorithm-design/', '/learning/algorithm-design/index.html'].includes(location.pathname)) {
+  window.algorithmHighlightConfig = Object.freeze({
+  url: 'https://lmrpblwyaucjjqtpbqut.supabase.co',
+  publishableKey: 'sb_publishable_08VZpg4sJlmIH3NWqYBIaw_lY79Lz2x',
+});
+}
+
+(() => {
+  const CHAPTER_ID = /^ch-(?:[1-9]|10)$/;
+  const EXCLUDED = [
+    'nav', 'button', 'input', 'select', 'textarea', 'audio', 'video',
+    'script', 'style', 'template', '[hidden]', '[aria-hidden="true"]',
+    'annotation', 'annotation-xml', '[data-highlight-exclude]'
+  ].join(',');
+  const HIGHLIGHT_NAME = 'study-highlights';
+  const MAX_QUOTE_LENGTH = 2000;
+  const CONTEXT_LENGTH = 32;
+  const supportsPainting = typeof window.Highlight === 'function' && Boolean(window.CSS?.highlights);
+
+  function containingElement(node) {
+    return node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+  }
+
+  function getChapter(element) {
+    const chapter = element?.closest('.chapter');
+    return chapter && CHAPTER_ID.test(chapter.id) ? chapter : null;
+  }
+
+  function indexChapter(chapter) {
+    const walker = document.createTreeWalker(chapter, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        return node.length && !node.parentElement.closest(EXCLUDED)
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const chunks = [];
+    const entries = [];
+    let offset = 0;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      entries.push({ node, start: offset, end: offset + node.length });
+      chunks.push(node.data);
+      offset += node.length;
+    }
+    return { text: chunks.join(''), entries };
+  }
+
+  function isInsideClosedAnswer(node, chapter) {
+    for (let parent = containingElement(node); parent && parent !== chapter; parent = parent.parentElement) {
+      if (parent.matches('details:not([open])')) {
+        const summary = parent.querySelector(':scope > summary');
+        if (!summary?.contains(node)) return true;
+      }
+    }
+    return false;
+  }
+
+  function splitsSurrogate(text, offset) {
+    const left = text.charCodeAt(offset - 1);
+    const right = text.charCodeAt(offset);
+    return left >= 0xD800 && left <= 0xDBFF && right >= 0xDC00 && right <= 0xDFFF;
+  }
+
+  function capture(selection = window.getSelection()) {
+    if (!selection || selection.isCollapsed || selection.rangeCount !== 1) return null;
+    const selected = selection.getRangeAt(0);
+    const startElement = containingElement(selected.startContainer);
+    const endElement = containingElement(selected.endContainer);
+    const chapter = getChapter(startElement);
+    if (!chapter || getChapter(endElement) !== chapter) return null;
+    if (startElement.closest(EXCLUDED) || endElement.closest(EXCLUDED)) return null;
+
+    const { text, entries } = indexChapter(chapter);
+    let start = null;
+    let end = null;
+    for (const entry of entries) {
+      if (!selected.intersectsNode(entry.node)) continue;
+      const first = selected.startContainer === entry.node ? selected.startOffset : 0;
+      const last = selected.endContainer === entry.node ? selected.endOffset : entry.node.length;
+      if (first >= last) continue;
+      if (isInsideClosedAnswer(entry.node, chapter)) {
+        if (entry.node.data.slice(first, last).trim()) return null;
+        continue;
+      }
+      if (start === null) start = entry.start + first;
+      end = entry.start + last;
+    }
+    if (start === null || end === null) return null;
+
+    const untrimmed = text.slice(start, end);
+    start += untrimmed.length - untrimmed.trimStart().length;
+    end -= untrimmed.length - untrimmed.trimEnd().length;
+    if (splitsSurrogate(text, start)) start -= 1;
+    if (splitsSurrogate(text, end)) end += 1;
+    if (end <= start || end - start > MAX_QUOTE_LENGTH) return null;
+
+    let prefixStart = Math.max(0, start - CONTEXT_LENGTH);
+    let suffixEnd = Math.min(text.length, end + CONTEXT_LENGTH);
+    if (splitsSurrogate(text, prefixStart)) prefixStart += 1;
+    if (splitsSurrogate(text, suffixEnd)) suffixEnd -= 1;
+
+    return {
+      chapter: chapter.id,
+      start_offset: start,
+      end_offset: end,
+      quote: text.slice(start, end),
+      prefix: text.slice(prefixStart, start),
+      suffix: text.slice(end, suffixEnd)
+    };
+  }
+
+  function findOffset(anchor, text) {
+    const { start_offset: start, end_offset: end, quote, prefix, suffix } = anchor;
+    if (!Number.isInteger(start) || start < 0 || end !== start + quote.length) return null;
+
+    function hasPrefix(at) {
+      return at >= prefix.length && text.slice(at - prefix.length, at) === prefix;
+    }
+
+    function hasSuffix(at) {
+      const afterQuote = at + quote.length;
+      return text.slice(afterQuote, afterQuote + suffix.length) === suffix;
+    }
+
+    if (text.slice(start, end) === quote && hasPrefix(start) && hasSuffix(start)) return start;
+
+    const first = text.indexOf(quote);
+    if (first === -1) return null;
+    const second = text.indexOf(quote, first + 1);
+    if (second === -1) {
+      return (prefix.trim() && hasPrefix(first)) || (suffix.trim() && hasSuffix(first)) ? first : null;
+    }
+
+    // An old offset can become a different occurrence after a chapter changes.
+    // Only move repeated text when both sides identify a single passage.
+    if (!prefix.trim() || !suffix.trim()) return null;
+    let candidate = null;
+    for (let position = first; position !== -1; position = text.indexOf(quote, position + 1)) {
+      if (!hasPrefix(position) || !hasSuffix(position)) continue;
+      if (candidate !== null) return null;
+      candidate = position;
+    }
+    return candidate;
+  }
+
+  function resolve(row, indices = new Map()) {
+    if (!row || !CHAPTER_ID.test(row.chapter) || typeof row.quote !== 'string' || !row.quote.trim()
+      || row.quote.length > MAX_QUOTE_LENGTH || typeof row.prefix !== 'string'
+      || typeof row.suffix !== 'string' || row.prefix.length > CONTEXT_LENGTH
+      || row.suffix.length > CONTEXT_LENGTH) return null;
+    const chapter = document.getElementById(row.chapter);
+    if (!chapter?.classList.contains('chapter')) return null;
+    if (!indices.has(chapter)) indices.set(chapter, indexChapter(chapter));
+    const { text, entries } = indices.get(chapter);
+    const start = findOffset(row, text);
+    if (start === null) return null;
+
+    const end = start + row.quote.length;
+    const ranges = [];
+    for (const entry of entries) {
+      if (entry.end <= start) continue;
+      if (entry.start >= end) break;
+      const range = new Range();
+      range.setStart(entry.node, Math.max(start - entry.start, 0));
+      range.setEnd(entry.node, Math.min(end - entry.start, entry.node.length));
+      ranges.push(range);
+    }
+    return ranges.length ? { ranges, element: containingElement(ranges[0].startContainer) } : null;
+  }
+
+  function paint(rows) {
+    const indices = new Map();
+    const results = new Map();
+    const highlight = supportsPainting ? new Highlight() : null;
+    for (const row of rows) {
+      const resolved = resolve(row, indices);
+      results.set(row.id, resolved);
+      if (highlight && resolved) {
+        for (const range of resolved.ranges) highlight.add(range);
+      }
+    }
+    if (highlight) CSS.highlights.set(HIGHLIGHT_NAME, highlight);
+    return results;
+  }
+
+  function clear() {
+    if (supportsPainting) CSS.highlights.delete(HIGHLIGHT_NAME);
+  }
+
+  function jump(resolution) {
+    if (!resolution?.element?.isConnected) return;
+    for (const range of resolution.ranges) {
+      for (let parent = containingElement(range.startContainer); parent; parent = parent.parentElement) {
+        if (parent.matches('details')) parent.open = true;
+      }
+    }
+    resolution.element.scrollIntoView({ block: 'center', inline: 'nearest' });
+  }
+
+  window.StudyHighlightAnchors = { capture, resolve, paint, clear, jump, supportsPainting };
+})();
+
+function createSelectionPopup(button) {
+  const viewport = window.visualViewport;
+  const preferBelow = window.matchMedia('(pointer: coarse)');
+  const edge = 8;
+  const gap = 10;
+  let range;
+  let backward = false;
+  let frame;
+
+  function hide() {
+    range = undefined;
+    button.hidden = true;
+  }
+
+  function reposition() {
+    if (!range || !range.startContainer.isConnected || !range.endContainer.isConnected) {
+      button.hidden = true;
+      return;
+    }
+
+    // Fixed coordinates are relative to the layout viewport. On pinch zoom, only
+    // the portion covered by the visual viewport is visible on screen.
+    const left = viewport?.offsetLeft ?? 0;
+    const top = viewport?.offsetTop ?? 0;
+    const right = left + (viewport?.width ?? document.documentElement.clientWidth);
+    const bottom = top + (viewport?.height ?? document.documentElement.clientHeight);
+    const visibleRects = Array.from(range.getClientRects()).filter((rect) =>
+      rect.width > 0 && rect.height > 0 &&
+      rect.right > left && rect.left < right && rect.bottom > top && rect.top < bottom
+    );
+
+    if (!visibleRects.length) {
+      button.hidden = true;
+      return;
+    }
+
+    const anchor = backward ? visibleRects[0] : visibleRects[visibleRects.length - 1];
+    let selectionTop = anchor.top;
+    let selectionBottom = anchor.bottom;
+    for (const rect of visibleRects) {
+      selectionTop = Math.min(selectionTop, rect.top);
+      selectionBottom = Math.max(selectionBottom, rect.bottom);
+    }
+    const anchorCenter = (Math.max(anchor.left, left) + Math.min(anchor.right, right)) / 2;
+
+    button.hidden = false;
+    const width = button.offsetWidth;
+    const height = button.offsetHeight;
+    if (width + 2 * edge > right - left || height + 2 * edge > bottom - top) {
+      button.hidden = true;
+      return;
+    }
+
+    const above = selectionTop - height - gap;
+    const below = selectionBottom + gap;
+    const fitsAbove = above >= top + edge;
+    const fitsBelow = below + height <= bottom - edge;
+    if (!fitsAbove && !fitsBelow) {
+      button.hidden = true;
+      return;
+    }
+
+    const x = Math.max(left + edge, Math.min(anchorCenter - width / 2, right - edge - width));
+    const y = fitsBelow && (preferBelow.matches || !fitsAbove) ? below : above;
+    button.style.left = x + 'px';
+    button.style.top = y + 'px';
+  }
+
+  function scheduleReposition() {
+    if (!range || frame !== undefined) return;
+    frame = requestAnimationFrame(() => {
+      frame = undefined;
+      reposition();
+    });
+  }
+
+  function update(selection = window.getSelection(), available = false) {
+    if (!available || !selection || selection.rangeCount !== 1 || selection.isCollapsed) {
+      hide();
+      return;
+    }
+
+    const selectedRange = selection.getRangeAt(0);
+    range = selectedRange.cloneRange();
+    backward = selection.focusNode === range.startContainer && selection.focusOffset === range.startOffset;
+    scheduleReposition();
+  }
+
+  window.addEventListener('scroll', scheduleReposition, { capture: true, passive: true });
+  window.addEventListener('resize', scheduleReposition);
+  viewport?.addEventListener('scroll', scheduleReposition, { passive: true });
+  viewport?.addEventListener('resize', scheduleReposition);
+  return { update, hide, reposition };
+}
+
+function createLocalHighlightStore() {
+  const key = 'algorithm-design-2026-highlights-v1';
+  const localReader = { id: 'local' };
+
+  async function list() {
+    try {
+      const rows = JSON.parse(localStorage.getItem(key) ?? '[]');
+      if (!Array.isArray(rows)) throw new Error('Invalid highlight records');
+      return rows;
+    } catch (cause) {
+      throw new Error('暂时无法读取此浏览器中的高亮。', { cause });
+    }
+  }
+
+  async function change(edit) {
+    function write() {
+      const rows = JSON.parse(localStorage.getItem(key) ?? '[]');
+      if (!Array.isArray(rows)) throw new Error('Invalid highlight records');
+      localStorage.setItem(key, JSON.stringify(edit(rows)));
+    }
+    try {
+      if (navigator.locks) await navigator.locks.request(key, write);
+      else write();
+    } catch (cause) {
+      throw new Error('暂时无法保存到此浏览器，请检查本地存储权限后重试。', { cause });
+    }
+  }
+
+  return {
+    key,
+    async start(onSession) { onSession(localReader); },
+    list,
+    add(row) {
+      return change((rows) => rows.some(({ id }) => id === row.id)
+        ? rows : [{ ...row, created_at: new Date().toISOString() }, ...rows]);
+    },
+    remove(id) {
+      return change((rows) => rows.filter((row) => row.id !== id));
+    }
+  };
+}
+
+(() => {
+
+const anchors = window.StudyHighlightAnchors;
+const highlightConfig = window.algorithmHighlightConfig;
+const byId = (suffix) => document.getElementById('highlight-' + suffix);
+const toolbar = byId('toolbar');
+const dialog = byId('dialog');
+const openButton = byId('open');
+const addButton = byId('add');
+const popupButton = byId('selection-popup');
+const popup = createSelectionPopup(popupButton);
+const loginButton = byId('login');
+const logoutButton = byId('logout');
+const retryButton = byId('retry');
+const panelRetry = byId('panel-retry');
+const list = byId('list');
+const notice = byId('notice');
+const status = byId('status');
+const caption = byId('caption');
+const configured = Boolean(highlightConfig?.url && highlightConfig.publishableKey);
+const canPaint = Boolean(anchors?.supportsPainting);
+
+let store;
+let owner = null;
+let starting = canPaint;
+let selected = null;
+let clickSelection = null;
+let popupPressed = false;
+let rows = [];
+let resolutions = new Map();
+let loaded = false;
+let synchronizing = false;
+let pending = false;
+let failedOperation = null;
+let problem = '';
+let generation = 0;
+let readSequence = 0;
+let noticeTimeout;
+
+function setNotice(message, sticky = false) {
+  clearTimeout(noticeTimeout);
+  notice.textContent = message;
+  if (message && !sticky) {
+    noticeTimeout = setTimeout(() => { notice.textContent = ''; }, 3000);
+  }
+}
+
+function renderControls() {
+  const signedIn = Boolean(owner);
+  addButton.hidden = !(signedIn && selected);
+  addButton.disabled = pending;
+  if (!popupPressed) {
+    const selection = window.getSelection();
+    const available = signedIn && Boolean(selected) && !pending && !document.querySelector('dialog[open]');
+    popup.update(selection, available);
+  }
+  loginButton.hidden = !(configured && canPaint && store && !signedIn);
+  loginButton.disabled = starting || pending;
+  logoutButton.hidden = !configured || !signedIn;
+  logoutButton.disabled = pending;
+  retryButton.hidden = !failedOperation || !signedIn || dialog.open;
+  panelRetry.hidden = !problem || !signedIn;
+  retryButton.disabled = pending;
+  panelRetry.disabled = pending || synchronizing;
+  status.textContent = problem;
+  if (!canPaint) {
+    caption.textContent = '当前浏览器不支持文字高亮。请用新版浏览器打开讲义。';
+  } else if (!configured) {
+    caption.textContent = '高亮保存在当前浏览器。划选讲义文字后，可添加高亮。';
+  } else if (starting) {
+    caption.textContent = '正在检查登录状态…';
+  } else if (!signedIn) {
+    caption.textContent = '用 Kyle0401 的 GitHub 账号登录后，可保存并同步个人高亮。';
+  } else {
+    caption.textContent = loaded
+      ? 'Kyle0401 · 已同步 ' + rows.length + ' 条。划选讲义文字后，可添加高亮。'
+      : 'Kyle0401 · 正在读取高亮。划选讲义文字后，可添加高亮。';
+  }
+}
+
+function button(label, className = '') {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.textContent = label;
+  element.className = className;
+  return element;
+}
+
+function renderRows() {
+  list.replaceChildren();
+  if (!owner) return;
+  if (loaded && !rows.length) {
+    const empty = document.createElement('p');
+    empty.textContent = '还没有高亮。划选一个词或一句话试试。';
+    list.append(empty);
+    return;
+  }
+
+  const groups = new Map();
+  for (const row of rows) {
+    if (!groups.has(row.chapter)) groups.set(row.chapter, []);
+    groups.get(row.chapter).push(row);
+  }
+  const order = (chapter) => Number(chapter.slice('ch-'.length));
+  for (const [chapter, highlights] of [...groups].sort(([left], [right]) => order(left) - order(right))) {
+    const group = document.createElement('section');
+    group.className = 'highlight-group';
+    const heading = document.createElement('h3');
+    const title = document.querySelector('#' + chapter + ' .chapter-head h2')?.textContent;
+    heading.textContent = '第 ' + order(chapter) + ' 章' + (title ? ' · ' + title : '');
+    const entries = document.createElement('ul');
+    highlights.sort((left, right) => (right.created_at || '').localeCompare(left.created_at || ''));
+    for (const row of highlights) {
+      const entry = document.createElement('li');
+      entry.className = 'highlight-entry';
+      const resolution = resolutions.get(row.id);
+      const excerpt = row.quote.trim().replace(/\s+/g, ' ');
+      const display = excerpt.length > 125 ? excerpt.slice(0, 125) + '…' : excerpt;
+      if (resolution) {
+        const jump = button(display, 'highlight-excerpt');
+        jump.title = '跳回原文';
+        jump.addEventListener('click', () => {
+          closePanel();
+          anchors.jump(resolution);
+        });
+        entry.append(jump);
+      } else {
+        const stale = document.createElement('p');
+        stale.className = 'highlight-excerpt';
+        stale.textContent = display;
+        const label = document.createElement('span');
+        label.textContent = '原文位置已变化';
+        stale.append(label);
+        entry.append(stale);
+      }
+
+      const remove = button('删除');
+      remove.setAttribute('aria-label', '删除高亮 · ' + display);
+      remove.addEventListener('click', () => { void write({ type: 'remove', id: row.id }); });
+      entry.append(remove);
+      entries.append(entry);
+    }
+    group.append(heading, entries);
+    list.append(group);
+  }
+}
+
+function closePanel() {
+  dialog.close();
+  openButton.focus();
+}
+
+function updateRows(nextRows) {
+  const changed = !loaded || rows.length !== nextRows.length
+    || rows.some((row, index) => row.id !== nextRows[index].id || row.created_at !== nextRows[index].created_at);
+  rows = nextRows;
+  loaded = true;
+  if (changed) {
+    resolutions = anchors.paint(rows);
+    renderRows();
+  }
+}
+
+function changeOwner(nextOwner, error) {
+  if (nextOwner?.id !== owner?.id) {
+    generation += 1;
+    owner = nextOwner;
+    selected = null;
+    clickSelection = null;
+    popupPressed = false;
+    pending = false;
+    synchronizing = false;
+    rows = [];
+    loaded = false;
+    resolutions.clear();
+    anchors.clear();
+    failedOperation = null;
+    problem = '';
+    setNotice('');
+    renderRows();
+  }
+  if (error) problem = error.message;
+  starting = false;
+  renderControls();
+  if (owner) void synchronize();
+}
+
+async function synchronize() {
+  if (!owner || synchronizing || pending) return;
+  const currentGeneration = generation;
+  const sequence = ++readSequence;
+  synchronizing = true;
+  renderControls();
+  try {
+    const latest = await store.list();
+    if (generation !== currentGeneration || readSequence !== sequence) return;
+    updateRows(latest);
+    if (!failedOperation) problem = '';
+  } catch (error) {
+    if (generation === currentGeneration && readSequence === sequence && !failedOperation) problem = error.message;
+  } finally {
+    if (generation === currentGeneration && readSequence === sequence) {
+      synchronizing = false;
+      renderControls();
+    }
+  }
+}
+
+async function write(operation) {
+  if (!owner || pending) return;
+  const currentGeneration = generation;
+  readSequence += 1;
+  synchronizing = false;
+  pending = true;
+  problem = '';
+  failedOperation = null;
+  setNotice(operation.type === 'add' ? '正在保存高亮…' : '正在删除高亮…', true);
+  renderControls();
+  try {
+    if (operation.type === 'add') await store.add(operation.row);
+    else await store.remove(operation.id);
+    if (generation !== currentGeneration) return;
+
+    // Only draw a new highlight after the server accepts the write.
+    const confirmed = operation.type === 'add'
+      ? [{ ...operation.row, created_at: new Date().toISOString() }, ...rows.filter((row) => row.id !== operation.row.id)]
+      : rows.filter((row) => row.id !== operation.id);
+    updateRows(confirmed);
+    setNotice(operation.type === 'add' ? (configured ? '高亮已同步' : '高亮已保存') : '高亮已删除');
+  } catch (error) {
+    if (generation !== currentGeneration) return;
+    failedOperation = operation;
+    problem = error.message;
+    setNotice(problem, true);
+  } finally {
+    if (generation === currentGeneration) {
+      pending = false;
+      renderControls();
+      if (!failedOperation) void synchronize();
+    }
+  }
+}
+
+function captureSelection() {
+  if (!owner || dialog.open) return;
+  const selection = window.getSelection();
+  if (selection && !selection.isCollapsed) selected = anchors.capture(selection);
+  renderControls();
+}
+
+function retry() {
+  if (failedOperation) void write(failedOperation);
+  else void synchronize();
+}
+
+async function initialize() {
+  if (!starting) return;
+  try {
+    if (configured) {
+      const { createHighlightStore } = await import('./highlight-store.js?v=1');
+      store = await createHighlightStore(highlightConfig);
+    } else {
+      store = createLocalHighlightStore();
+      window.addEventListener('storage', (event) => {
+        if (event.key === store.key || event.key === null) void synchronize();
+      });
+    }
+    await store.start(changeOwner);
+  } catch (error) {
+    changeOwner(null, error);
+  }
+}
+
+openButton.addEventListener('click', () => {
+  setNotice('');
+  dialog.showModal();
+  renderControls();
+  if (owner) void synchronize();
+});
+byId('close').addEventListener('click', closePanel);
+dialog.addEventListener('close', renderControls);
+retryButton.addEventListener('click', retry);
+panelRetry.addEventListener('click', retry);
+loginButton.addEventListener('click', async () => {
+  if (pending || !store) return;
+  pending = true;
+  problem = '';
+  renderControls();
+  try {
+    await store.signIn();
+  } catch (error) {
+    problem = error.message;
+  } finally {
+    pending = false;
+    renderControls();
+  }
+});
+logoutButton.addEventListener('click', async () => {
+  if (pending || !store) return;
+  pending = true;
+  renderControls();
+  try {
+    await store.signOut();
+    changeOwner(null);
+  } catch (error) {
+    problem = error.message;
+  } finally {
+    pending = false;
+    renderControls();
+  }
+});
+
+function submitHighlight(selection) {
+  if (pending || !owner || !selection) return;
+  selected = null;
+  clickSelection = null;
+  popupPressed = false;
+  popup.hide();
+  window.getSelection()?.removeAllRanges();
+
+  const duplicate = rows.find((row) => row.chapter === selection.chapter
+    && row.start_offset === selection.start_offset && row.end_offset === selection.end_offset
+    && row.quote === selection.quote);
+  if (duplicate) {
+    setNotice('这段文字已经标记。');
+    renderControls();
+    return;
+  }
+  void write({ type: 'add', row: { ...selection, id: crypto.randomUUID() } });
+}
+
+document.addEventListener('selectionchange', captureSelection);
+document.addEventListener('pointerdown', (event) => {
+  if (toolbar.contains(event.target) || dialog.contains(event.target) || popupButton.contains(event.target)) return;
+  selected = null;
+  clickSelection = null;
+  popupPressed = false;
+  renderControls();
+});
+document.addEventListener('keydown', (event) => {
+  if (document.querySelector('dialog[open]') || event.defaultPrevented || event.isComposing) return;
+  if (event.key === 'Escape') {
+    selected = null;
+    clickSelection = null;
+    popupPressed = false;
+    renderControls();
+    return;
+  }
+  if (event.code !== 'KeyH' || !event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (!owner || pending || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  const selection = anchors.capture();
+  if (!selection) return;
+  event.preventDefault();
+  submitHighlight(selection);
+});
+
+function rememberSelection(event) {
+  clickSelection = anchors.capture() || selected;
+  if (event.pointerType === 'mouse') event.preventDefault();
+}
+
+function releasePopup() {
+  if (!popupPressed) return;
+  popupPressed = false;
+  renderControls();
+}
+
+addButton.addEventListener('pointerdown', rememberSelection);
+addButton.addEventListener('click', () => {
+  submitHighlight(anchors.capture() || clickSelection || selected);
+});
+popupButton.addEventListener('pointerdown', (event) => {
+  popupPressed = true;
+  rememberSelection(event);
+});
+window.addEventListener('pointercancel', releasePopup);
+window.addEventListener('pointerup', () => {
+  if (popupPressed) window.setTimeout(releasePopup, 0);
+});
+popupButton.addEventListener('click', () => {
+  const selection = anchors.capture() || clickSelection || selected;
+  popupPressed = false;
+  submitHighlight(selection);
+  renderControls();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) void synchronize();
+});
+if (configured) {
+  window.addEventListener('online', () => { void synchronize(); });
+  setInterval(() => {
+    if (!document.hidden) void synchronize();
+  }, 20_000);
+}
+
+if (typeof dialog.showModal === 'function') {
+  toolbar.hidden = false;
+  renderControls();
+  void initialize();
+}
+})();
 </script></body></html>
