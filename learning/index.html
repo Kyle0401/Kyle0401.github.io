@@ -56,6 +56,7 @@
                         <span class="filter-label">技术方向</span>
                         <div class="filter-options" role="group" aria-label="按技术方向筛选">
                             <button class="filter-chip active" type="button" data-filter-value="all" aria-pressed="true">全部</button>
+                            <button class="filter-chip" type="button" data-filter-value="algorithm" aria-pressed="false">算法设计</button>
                             <button class="filter-chip" type="button" data-filter-value="chip-verification" aria-pressed="false">芯片验证</button>
                             <button class="filter-chip" type="button" data-filter-value="language" aria-pressed="false">编程语言</button>
                             <button class="filter-chip" type="button" data-filter-value="engineering" aria-pressed="false">工程工具</button>
@@ -77,12 +78,28 @@
                 </div>
 
                 <div class="filter-summary" aria-live="polite">
-                    <span id="result-count" class="result-count">共 14 项学习记录</span>
+                    <span id="result-count" class="result-count">共 15 项学习记录</span>
                     <button id="reset-filters" class="reset-filters" type="button" hidden>清除全部筛选</button>
                 </div>
             </div>
 
             <div class="record-grid" id="learning-grid">
+                <a
+                    class="record-card"
+                    href="./algorithm-design/"
+                    data-entry="learning"
+                    data-category="algorithm"
+                    data-status="completed"
+                    data-search="计算机算法设计与分析 算法设计与分析 2026 期末复习 期末学习讲义 分治 贪心 动态规划 回溯 分枝限界 NP 完全 概率算法 近似算法 启发式算法"
+                >
+                    <div class="card-meta">
+                        <span class="status">已建立·基本完结</span>
+                        <span class="category-label">算法设计</span>
+                    </div>
+                    <h3>计算机算法设计与分析 · 2026 期末学习讲义</h3>
+                    <p>从 2026 考试大纲和课件原例讲起，覆盖十章与 82 道配套作业，附参考答案和往年题。</p>
+                    <span class="card-arrow">→</span>
+                </a>
                 <a
                     class="record-card"
                     href="./software-testing/"
