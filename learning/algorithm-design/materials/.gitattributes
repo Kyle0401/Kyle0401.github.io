@@ -1,0 +1,6 @@
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.zip binary
+*.txt -text whitespace=cr-at-eol,-blank-at-eol
+*.html text eol=lf
