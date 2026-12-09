@@ -45,6 +45,65 @@ a:hover { color: #0d3f36; }
 .side .toc-sublist a { font-size: .8rem; padding: .3rem .37rem; }
 .side .toc-index { font-weight: 720; margin: 0 0 .6rem; }
 .side ol + a { margin-top: .75rem; border-top: 1px solid var(--line); }
+#toc-open,
+#toc-dialog button[type="submit"] {
+  min-block-size: 2.75rem;
+  padding: .36rem .76rem;
+  border: 1px solid #afc7b9;
+  border-radius: .55rem;
+  background: #f1f9f4;
+  color: var(--accent);
+  font: 690 .88rem/1.4 "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  cursor: pointer;
+}
+#toc-open:hover,
+#toc-dialog button[type="submit"]:hover { background: #e4eee6; }
+#toc-open {
+  position: fixed;
+  z-index: 4;
+  inset-inline-start: max(.85rem, env(safe-area-inset-left));
+  inset-block-end: max(.7rem, env(safe-area-inset-bottom));
+  box-shadow: 0 3px 12px #123d3426;
+}
+#toc-dialog {
+  position: fixed;
+  inset: auto auto max(.7rem, env(safe-area-inset-bottom)) max(.85rem, env(safe-area-inset-left));
+  margin: 0;
+  padding: 0;
+  inline-size: min(22rem, calc(100vw - 1.7rem));
+  max-block-size: calc(100dvh - 1.4rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid #bacfc1;
+  border-radius: .88rem;
+  box-shadow: 0 12px 32px #14342932;
+}
+#toc-dialog::backdrop { background: #14262574; }
+#toc-dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .45rem .75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--tint);
+}
+#toc-title { font-size: 1.08rem; margin: 0; }
+#toc-dialog .side { border: 0; }
+#toc-dialog .side nav {
+  max-block-size: min(62dvh, 35rem);
+  max-height: min(62dvh, 35rem);
+  padding: .5rem .75rem .7rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#toc-dialog .side ol { display: block; }
+#toc-dialog .side .toc-toggle { width: 2.25rem; height: 2.25rem; }
+#toc-dialog .side .toc-row { grid-template-columns: minmax(0, 1fr) 2.25rem; }
+#toc-dialog .side li a { padding-block: .54rem; }
+html:has(#toc-dialog[open]) { overflow: hidden; }
 main { min-width: 0; max-width: 860px; padding: 3rem 0 5rem; }
 .hero {
   padding: clamp(1.6rem, 5vw, 3.6rem);
@@ -256,7 +315,7 @@ figcaption .source-links { display: inline-flex; margin-inline-start: .45rem; }
 .material-group li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .9rem; border-top: 1px solid var(--line); padding: .36rem 0; }
 .material-group li small { margin-inline-start: 0; }
 
-@media (max-width: 750px) {
+@media (width < 751px) {
   .frame { display: block; padding: 0 clamp(.75rem, 4vw, 1.4rem); }
   .side { border: 0; border-bottom: 1px solid var(--line); }
   .side nav { position: static; padding: .72rem 0; overflow: visible; }
@@ -283,7 +342,7 @@ figcaption .source-links { display: inline-flex; margin-inline-start: .45rem; }
   body { font-size: 10pt; }
   .frame { display: block; padding: 0; }
   main { max-width: none; padding: 0; }
-  .side, .hero-links, .skip, .figure-zoom, #figure-dialog { display: none; }
+  .side, .hero-links, .skip, .figure-zoom, #figure-dialog, #toc-open, #toc-dialog { display: none; }
   .hero { padding: 1rem; }
   h2, h3, h4, summary { break-after: avoid; }
   figure, tr { break-inside: avoid; }
@@ -1419,6 +1478,8 @@ endfor</code></pre>
 <li>往年材料含 2022 年试题 Word 文件、2021 与 2022 年学生整理解答、2023 和 2024 年考题回忆。往年标记用于找相同考法，考试范围仍以 2026 大纲为准。</li>
 </ul><details class="index-group material-group"><summary>考试大纲 <span>1 份</span></summary><ul><li><span>2026 考试复习大纲</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/outline/exam-outline-2026.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/outline/exam-outline-2026.docx" target="_blank" rel="noopener noreferrer" download="考试复习大纲2026.docx">下载 DOCX</a></div></li></ul></details><details class="index-group material-group"><summary>课件 <span>10 份</span></summary><ul><li><span>第 1 章课件 · 算法引论</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-01.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-01.pptx" target="_blank" rel="noopener noreferrer" download="第一章 算法引论 (1).pptx">下载 PPTX</a></div></li><li><span>第 2 章课件 · 分治算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-02.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-02.pptx" target="_blank" rel="noopener noreferrer" download="第二章 分治算法.pptx">下载 PPTX</a></div></li><li><span>第 3 章课件 · 贪心算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-03.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-03.pptx" target="_blank" rel="noopener noreferrer" download="第三章 贪心算法.pptx">下载 PPTX</a></div></li><li><span>第 4 章课件 · 动态规划算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-04.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-04.pptx" target="_blank" rel="noopener noreferrer" download="第四章 动态规划算法.pptx">下载 PPTX</a></div></li><li><span>第 5 章课件 · 回溯算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-05.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-05.pptx" target="_blank" rel="noopener noreferrer" download="第五章 回溯算法.pptx">下载 PPTX</a></div></li><li><span>第 6 章课件 · 分枝限界法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-06.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-06.pptx" target="_blank" rel="noopener noreferrer" download="第六章 分枝限界法.pptx">下载 PPTX</a></div></li><li><span>第 7 章课件 · 计算复杂性与 NP 完全问题</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-07.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-07.pptx" target="_blank" rel="noopener noreferrer" download="第七章 计算复杂性与NP完全问题.pptx">下载 PPTX</a></div></li><li><span>第 8 章课件 · 概率算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-08.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-08.pptx" target="_blank" rel="noopener noreferrer" download="第八章 概率算法.pptx">下载 PPTX</a></div></li><li><span>第 9 章课件 · 近似算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-09.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-09.pptx" target="_blank" rel="noopener noreferrer" download="第九章 近似算法.pptx">下载 PPTX</a></div></li><li><span>第 10 章课件 · 启发式算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-10.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/slides/chapter-10.pptx" target="_blank" rel="noopener noreferrer" download="第十章 启发式算法.pptx">下载 PPTX</a></div></li></ul></details><details class="index-group material-group"><summary>课程讲义 <span>12 份</span></summary><ul><li><span>封面</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/cover.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>目录</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/contents.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>第 1 章 · 复杂性分析初步</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/chapter-01.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>第 2 章 · 图与遍历算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/chapter-02.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>第 3 章 · 分治法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/chapter-03.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>第 4 章 · 贪心算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/chapter-04.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>第 5 章 · 动态规划算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/chapter-05.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>第 6 章 · 回溯算法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/chapter-06.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>第 7 章 · 分枝限界法</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/chapter-07.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>第 8 章 · 计算复杂性与 NP 完全性</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/chapter-08.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>附录</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/appendix.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>完整讲义压缩包</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/handout/complete-handout.zip" target="_blank" rel="noopener noreferrer" download="计算机算法设计与分析讲义.zip">下载 ZIP</a></div></li></ul></details><details class="index-group material-group"><summary>作业与答案 <span>15 份</span></summary><ul><li><span>第一章练习</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-01.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-01.docx" target="_blank" rel="noopener noreferrer" download="第一章练习.docx">下载 DOCX</a></div></li><li><span>第一章练习参考答案</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-01.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-01.docx" target="_blank" rel="noopener noreferrer" download="第一章练习参考答案.docx">下载 DOCX</a></div></li><li><span>第二章练习 (1)</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-02.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-02.docx" target="_blank" rel="noopener noreferrer" download="第二章练习 (1).docx">下载 DOCX</a></div></li><li><span>第二章练习参考答案</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-02.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-02.docx" target="_blank" rel="noopener noreferrer" download="第二章练习参考答案.docx">下载 DOCX</a></div></li><li><span>第三章贪心算法练习 (1)</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-03.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-03.docx" target="_blank" rel="noopener noreferrer" download="第三章贪心算法练习 (1).docx">下载 DOCX</a></div></li><li><span>第三章贪心算法练习参考答案</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-03.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-03.docx" target="_blank" rel="noopener noreferrer" download="第三章贪心算法练习参考答案.docx">下载 DOCX</a></div></li><li><span>第四章动态规划练习</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-04.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-04.docx" target="_blank" rel="noopener noreferrer" download="第四章动态规划练习.docx">下载 DOCX</a></div></li><li><span>第四章动态规划练习参考答案</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-04.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-04.docx" target="_blank" rel="noopener noreferrer" download="第四章动态规划练习参考答案.docx">下载 DOCX</a></div></li><li><span>第五六章练习</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-05-06.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-05-06.docx" target="_blank" rel="noopener noreferrer" download="第五六章练习.docx">下载 DOCX</a></div></li><li><span>第五六章练习参考答案</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-05-06.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-05-06.docx" target="_blank" rel="noopener noreferrer" download="第五六章练习参考答案.docx">下载 DOCX</a></div></li><li><span>第七章问题复杂度与NP完全性练习</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-07.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-07.docx" target="_blank" rel="noopener noreferrer" download="第七章问题复杂度与NP完全性练习.docx">下载 DOCX</a></div></li><li><span>第七章练习参考答案</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-07.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/solutions-07.docx" target="_blank" rel="noopener noreferrer" download="第七章练习参考答案.docx">下载 DOCX</a></div></li><li><span>第八九章练习 (1)</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-08-09.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-08-09.docx" target="_blank" rel="noopener noreferrer" download="第八九章练习 (1).docx">下载 DOCX</a></div></li><li><span>第十章练习</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-10.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/exercises-10.docx" target="_blank" rel="noopener noreferrer" download="第十章练习.docx">下载 DOCX</a></div></li><li><span>第 8–10 章作业作答稿<small>配套作答稿</small></span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/homework/worked-exercises-08-10.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li></ul></details><details class="index-group material-group"><summary>往年试题及整理 <span>5 份</span></summary><ul><li><span>2021 年试卷解答整理<small>公开版省略学号</small></span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/past-exams/2021-compiled-solutions.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>2022 年正式期末试题</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/past-exams/2022-exam-paper.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/past-exams/2022-exam-paper.docx" target="_blank" rel="noopener noreferrer" download="计算机算法设计与分析 2022 年期末试题 计算机科学与技术学院.docx">下载 DOCX</a></div></li><li><span>2022 年试卷解答整理<small>公开版省略学号</small></span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/past-exams/2022-compiled-solutions.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a></div></li><li><span>2023 年考题回忆版</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/past-exams/2023-exam-recollection.pdf" target="_blank" rel="noopener noreferrer">打开 PDF</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/past-exams/2023-exam-recollection.docx" target="_blank" rel="noopener noreferrer" download="2023年考题回忆版.docx">下载 DOCX</a></div></li><li><span>2024 年考题回忆版</span><div class="source-links" data-highlight-exclude><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/past-exams/2024-exam-recollection.html" target="_blank" rel="noopener noreferrer">打开网页预览</a><a class="source-link" href="https://kyle0401.github.io/learning/algorithm-design/materials/past-exams/2024-exam-recollection.txt" target="_blank" rel="noopener noreferrer" download="2024考题回忆版.txt">下载 TXT</a></div></li></ul></details><p><a href="#top">返回讲义开头</a></p></section>
 </main></div><dialog id="figure-dialog" aria-labelledby="figure-label"><form method="dialog"><p id="figure-label">原图</p><button type="submit">关闭</button></form><div class="zoom-scroll"><img id="zoomed-image" alt=""></div></dialog>
+<button type="button" id="toc-open" aria-haspopup="dialog" aria-controls="toc-dialog" aria-expanded="false" hidden>目录</button>
+<dialog id="toc-dialog" aria-labelledby="toc-title"><form method="dialog"><h2 id="toc-title">讲义目录</h2><button type="submit" autofocus>关闭</button></form></dialog>
 <div class="highlight-toolbar" id="highlight-toolbar" hidden>
   <p class="highlight-notice" id="highlight-notice" role="status" aria-live="polite"></p>
   <div class="highlight-actions">
@@ -1448,6 +1509,10 @@ endfor</code></pre>
   </div>
 </dialog>
 <script>const sidebar = document.querySelector('.side nav');
+const tocAside = sidebar.closest('.side');
+const tocFrame = tocAside.parentElement;
+const tocDialog = document.getElementById('toc-dialog');
+const tocButton = document.getElementById('toc-open');
 const desktop = window.matchMedia('(min-width: 751px)');
 const groups = Array.from(sidebar.querySelectorAll('.toc-group'), element => ({
   element,
@@ -1476,6 +1541,17 @@ for (const group of groups) {
 let activeDestination = null;
 let frame = 0;
 
+function showCurrentEntry() {
+  if (!activeDestination || (!desktop.matches && !tocDialog.open)) return;
+  const { link, group } = activeDestination;
+  const entry = link.getClientRects().length ? link : group?.element.querySelector('.toc-row a');
+  if (!entry) return;
+  const panel = sidebar.getBoundingClientRect();
+  const item = entry.getBoundingClientRect();
+  if (item.top < panel.top + 8) sidebar.scrollTop += item.top - panel.top - 8;
+  else if (item.bottom > panel.bottom - 8) sidebar.scrollTop += item.bottom - panel.bottom + 8;
+}
+
 function syncTableOfContents() {
   frame = 0;
   const activationLine = Math.min(125, window.innerHeight * 0.24);
@@ -1494,23 +1570,15 @@ function syncTableOfContents() {
   if (visible.group !== previousGroup) {
     if (previousGroup) {
       previousGroup.element.removeAttribute('data-active');
-      if (desktop.matches && !previousGroup.pinned) setExpanded(previousGroup, false);
+      if (!previousGroup.pinned) setExpanded(previousGroup, false);
     }
     if (visible.group) {
       visible.group.element.setAttribute('data-active', '');
-      if (desktop.matches) setExpanded(visible.group, true);
+      if (desktop.matches || tocDialog.open) setExpanded(visible.group, true);
     }
   }
 
-  if (desktop.matches) {
-    const entry = visible.link.getClientRects().length
-      ? visible.link
-      : visible.group.element.querySelector('.toc-row a');
-    const panel = sidebar.getBoundingClientRect();
-    const item = entry.getBoundingClientRect();
-    if (item.top < panel.top + 8) sidebar.scrollTop += item.top - panel.top - 8;
-    else if (item.bottom > panel.bottom - 8) sidebar.scrollTop += item.bottom - panel.bottom + 8;
-  }
+  showCurrentEntry();
 }
 
 function scheduleTableOfContents() {
@@ -1545,9 +1613,41 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 window.addEventListener('scroll', scheduleTableOfContents, { passive: true });
 window.addEventListener('resize', scheduleTableOfContents);
-desktop.addEventListener('change', () => {
-  if (desktop.matches && activeDestination?.group) setExpanded(activeDestination.group, true);
+
+function placeDirectory() {
+  if (desktop.matches) {
+    if (tocDialog.open) tocDialog.close();
+    tocFrame.prepend(tocAside);
+    if (activeDestination?.group) setExpanded(activeDestination.group, true);
+    showCurrentEntry();
+  } else {
+    tocDialog.append(tocAside);
+  }
+  tocButton.hidden = desktop.matches;
+}
+
+tocButton.addEventListener('click', () => {
+  tocDialog.showModal();
+  tocButton.setAttribute('aria-expanded', 'true');
+  if (activeDestination?.group) setExpanded(activeDestination.group, true);
+  showCurrentEntry();
 });
+tocDialog.addEventListener('close', () => tocButton.setAttribute('aria-expanded', 'false'));
+tocDialog.addEventListener('click', event => {
+  if (event.target !== tocDialog) return;
+  const bounds = tocDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) tocDialog.close();
+});
+sidebar.addEventListener('click', event => {
+  if (!tocDialog.open || !event.target.closest('a[href^="#"]')) return;
+  if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) tocDialog.close();
+});
+
+if (typeof tocDialog.showModal === 'function') {
+  placeDirectory();
+  desktop.addEventListener('change', placeDirectory);
+}
 
 const figureDialog = document.getElementById('figure-dialog');
 const zoomedImage = document.getElementById('zoomed-image');
